@@ -20,10 +20,15 @@ function GridapMmg.remesh(model::DistributedDiscreteModel{3,3}; metric=nothing, 
   ranks = linear_indices(local_views(model))
   comm = _mpi_comm(ranks)
   ents = global_entities(model)
-  inputs = map(PartInput, local_views(model), partition(get_cell_gids(model)), partition(get_face_gids(model, 2)), ents)
+  inputs = map(local_views(model), partition(get_cell_gids(model)), partition(get_face_gids(model, 2)), ents) do m, cell_ids, facet_ids, ents
+    PartInput(m, cell_ids, facet_ids, ents, comm)
+  end
   metrics = _local_metrics(metric, model, inputs)
-  outputs = map(inputs, metrics) do input, metric
-    pm = ParMesh(comm; verbose, globalNum=1, distributedOutput=1, kwargs...)
+  # MMG drops the facets between cells of the same entity, unless `opnbdy` is
+  # on. ParMmg then freezes the surfaces (`nosurf`).
+  opnbdy = reduction(|, map(_has_hidden_interfaces, local_views(model), inputs); destination=:all, init=false)
+  outputs = map(inputs, metrics, opnbdy) do input, metric, opnbdy
+    pm = ParMesh(comm; verbose, globalNum=1, distributedOutput=1, opnbdy=Int(opnbdy), kwargs...)
     try
       set_mesh!(pm, input.data)
       set_face_communicators!(pm, input.face_comms)
@@ -39,6 +44,14 @@ end
 
 function GridapMmg.remesh(model::DistributedDiscreteModel; kwargs...)
   error("ParMmg only remeshes tetrahedral meshes: got a distributed model of dimension $(num_cell_dims(model)) in $(num_point_dims(model))D.")
+end
+
+# Facets with a reference between cells of the same entity (the facets on the
+# interfaces between parts have no reference)
+function _has_hidden_interfaces(model, input::PartInput)
+  facets, refs = input.data.face_vertices[2], input.data.face_refs[2]
+  facet_vertices = input.vertices[facets[:, findall(!iszero, refs)]]
+  !isempty(GridapMmg._hidden_interfaces(model, facet_vertices))
 end
 
 _mpi_comm(ranks::MPIArray) = ranks.comm

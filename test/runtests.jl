@@ -9,4 +9,5 @@ using Test
   @testset "Surfaces" include("SurfaceTests.jl")
   @testset "IO" include("IOTests.jl")
   @testset "FE" include("FETests.jl")
+  @testset "ParMmg" include("mpi/runtests.jl")
 end

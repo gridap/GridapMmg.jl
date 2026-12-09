@@ -8,6 +8,8 @@
 
 The MMG representation of a simplicial `model`. Vertices and cells are those
 of the model's grid topology, and references are face entities (see `Entities.jl`).
+Pass the same `ents` to convert the result back, as it holds the junctions
+created here.
 High-order geometry is dropped: only the vertices are kept.
 """
 function MeshData(model::DiscreteModel{Dc,Dp}, ents::Entities=Entities(get_face_labeling(model))) where {Dc,Dp}
@@ -15,18 +17,18 @@ function MeshData(model::DiscreteModel{Dc,Dp}, ents::Entities=Entities(get_face_
   labels = get_face_labeling(model)
   _check_simplicial(topo)
 
+  refs = mmg_references(topo, labels, ents)
+
   coords = convert(Vector{Point{Dp,Float64}}, collect1d(get_vertex_coordinates(topo)))
-  vertex_to_entity = get_face_entity(labels, 0)
-  vertex_is_corner = map(e -> is_mmg_face(ents, 0, Dc, e), vertex_to_entity)
-  vertex_refs = map((e, c) -> c ? MMG5_int(e) : zero(MMG5_int), vertex_to_entity, vertex_is_corner)
+  vertex_is_corner = map(r -> is_mmg_face(ents, 0, Dc, r), refs[1])
+  vertex_refs = map((r, c) -> c ? MMG5_int(r) : zero(MMG5_int), refs[1], vertex_is_corner)
 
   face_vertices = Vector{Matrix{MMG5_int}}(undef, Dc)
   face_refs = Vector{Vector{MMG5_int}}(undef, Dc)
   for d in 1:Dc
-    dface_to_entity = get_face_entity(labels, d)
-    dfaces = findall(e -> is_mmg_face(ents, d, Dc, e), dface_to_entity)
+    dfaces = findall(r -> is_mmg_face(ents, d, Dc, r), refs[d+1])
     face_vertices[d] = _face_matrix(get_faces(topo, d, 0), d + 1, dfaces)
-    face_refs[d] = convert(Vector{MMG5_int}, dface_to_entity[dfaces])
+    face_refs[d] = convert(Vector{MMG5_int}, refs[d+1][dfaces])
   end
   MeshData{Dc}(coords, vertex_refs, vertex_is_corner, face_vertices, face_refs)
 end

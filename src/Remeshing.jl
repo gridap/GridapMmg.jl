@@ -65,23 +65,25 @@ function remesh_levelset(
 end
 
 function _mmg_mesh(model::DiscreteModel, ents::Entities; kwargs...)
-  m = MmgMesh(MeshData(model, ents))
-  hidden = _hidden_interfaces(model, ents)
+  data = MeshData(model, ents)
+  m = MmgMesh(data)
+  hidden = _hidden_interfaces(model, data.face_vertices[end-1])
   isempty(hidden) || _preserve_hidden_interfaces!(m, hidden)
   set_parameters!(m; kwargs...)
   return m
 end
 
-# Facets with their own entity that lie between two cells of the same entity,
-# e.g. a crack or an internal boundary. MMG keeps the facets between cells of
-# different references, but drops these unless told otherwise. Returns their
-# positions in `MeshData(model, ents).face_vertices[Dc-1]`.
-function _hidden_interfaces(model::DiscreteModel, ents::Entities)
+# Facets handed over to MMG that lie between two cells of the same entity, e.g.
+# a crack or an internal boundary. MMG keeps the facets between cells of
+# different references, but drops these unless told otherwise. `facet_vertices`
+# are the vertices (in the model's numbering) of the facets handed over, e.g.
+# `MeshData(model, ents).face_vertices[Dc-1]`. Returns their positions.
+function _hidden_interfaces(model::DiscreteModel, facet_vertices::AbstractMatrix{<:Integer})
   Dc = num_cell_dims(model)
-  labels = get_face_labeling(model)
-  facet_to_entity, cell_to_entity = get_face_entity(labels, Dc - 1), get_face_entity(labels, Dc)
-  facet_to_cells = get_faces(get_grid_topology(model), Dc - 1, Dc)
-  facets = findall(e -> is_mmg_face(ents, Dc - 1, Dc, e), facet_to_entity)
+  topo = get_grid_topology(model)
+  cell_to_entity = get_face_entity(get_face_labeling(model), Dc)
+  facet_to_cells = get_faces(topo, Dc - 1, Dc)
+  facets = _find_faces(topo, Dc - 1, facet_vertices)
   findall(facets) do facet
     cells = facet_to_cells[facet]
     length(cells) == 2 && cell_to_entity[cells[1]] == cell_to_entity[cells[2]]

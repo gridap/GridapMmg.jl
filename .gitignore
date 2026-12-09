@@ -4,3 +4,6 @@ Manifest.toml
 *.meshb
 *.sol
 LocalPreferences.toml
+/deps/parmmg/Manifest.toml
+/deps/parmmg/install/
+/deps/parmmg/build/

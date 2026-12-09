@@ -24,7 +24,7 @@ using GridapDistributed: DistributedDiscreteModel, GenericDistributedDiscreteMod
   get_cell_gids, get_face_gids, local_views
 
 using GridapMmg
-using GridapMmg: MeshData, MmgDiscreteModel, Entities, RefResolver, new_refs, register_refs!,
+using GridapMmg: MeshData, MmgDiscreteModel, Entities, RefResolver, new_refs, register_refs!, mmg_references,
   is_mmg_face, vertex_values, _tensor_type
 using GridapMmg.LibMMG: MMG5_int, MMG5_Vertex, MMG5_Scalar, MMG5_Tensor
 import GridapMmg: num_vertices, num_cells

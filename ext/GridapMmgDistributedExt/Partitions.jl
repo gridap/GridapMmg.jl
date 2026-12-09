@@ -36,12 +36,13 @@ struct PartInput
 end
 
 """
-    PartInput(model, cell_ids, facet_ids, ents) -> PartInput
+    PartInput(model, cell_ids, facet_ids, ents, comm) -> PartInput
 
 The ParMmg input of the local `model` of a part (with ghost cells), given the
-local indices of its cells and facets.
+local indices of its cells and facets. Collective on `comm`, which the parts
+use to agree on junctions (see `GridapMmg.mmg_references`).
 """
-function PartInput(model::DiscreteModel{3,3}, cell_ids, facet_ids, ents::Entities)
+function PartInput(model::DiscreteModel{3,3}, cell_ids, facet_ids, ents::Entities, comm::MPI.Comm)
   topo = get_grid_topology(model)
   labels = get_face_labeling(model)
   GridapMmg._check_simplicial(topo)
@@ -61,10 +62,14 @@ function PartInput(model::DiscreteModel{3,3}, cell_ids, facet_ids, ents::Entitie
   new_vertex = zeros(MMG5_int, length(vertex_is_used))
   new_vertex[vertices] .= 1:length(vertices)
 
+  # Faces of owned cells see all the cells around them (ghosts included): their
+  # references are the same in all the parts that share them
+  refs = mmg_references(topo, labels, ents, keys -> _allunion(keys, comm))
+
   coords = convert(Vector{Point{3,Float64}}, get_vertex_coordinates(topo)[vertices])
-  vertex_to_entity = get_face_entity(labels, 0)[vertices]
-  vertex_is_corner = map(e -> is_mmg_face(ents, 0, Dc, e), vertex_to_entity)
-  vertex_refs = map((e, c) -> c ? MMG5_int(e) : zero(MMG5_int), vertex_to_entity, vertex_is_corner)
+  vertex_to_ref = refs[1][vertices]
+  vertex_is_corner = map(r -> is_mmg_face(ents, 0, Dc, r), vertex_to_ref)
+  vertex_refs = map((r, c) -> c ? MMG5_int(r) : zero(MMG5_int), vertex_to_ref, vertex_is_corner)
 
   # Edges and triangles of the owned cells with their own entity, and facets
   # on the interfaces between parts
@@ -73,14 +78,14 @@ function PartInput(model::DiscreteModel{3,3}, cell_ids, facet_ids, ents::Entitie
   facet_neighbor = _facet_neighbors(topo, cell_is_owned, local_to_owner(cell_ids))
   face_comms = FaceCommunicator[]
   for d in 1:Dc-1
-    dface_to_entity = get_face_entity(labels, d)
-    has_ref(f) = is_mmg_face(ents, d, Dc, dface_to_entity[f])
+    dface_to_ref = refs[d+1]
+    has_ref(f) = is_mmg_face(ents, d, Dc, dface_to_ref[f])
     is_interface(f) = d == Dc - 1 && !iszero(facet_neighbor[f])
     is_selected = _faces_of(topo, owned_cells, d)
     dfaces = findall(f -> is_selected[f] && (has_ref(f) || is_interface(f)), eachindex(is_selected))
     face_vertices[d] = _renumber!(GridapMmg._face_matrix(get_faces(topo, d, 0), d + 1, dfaces), new_vertex)
     # Interface facets without their own entity have no reference
-    face_refs[d] = map(f -> has_ref(f) ? MMG5_int(dface_to_entity[f]) : zero(MMG5_int), dfaces)
+    face_refs[d] = map(f -> has_ref(f) ? MMG5_int(dface_to_ref[f]) : zero(MMG5_int), dfaces)
     if d == Dc - 1
       face_comms = _face_communicators(dfaces, facet_neighbor, local_to_global(facet_ids))
     end
@@ -130,4 +135,24 @@ function _face_communicators(facets, facet_neighbor, facet_to_gid)
     items = sort!(by_neighbor[nb]; by=last)
     FaceCommunicator(Cint(nb - 1), first.(items), last.(items))
   end
+end
+
+# Union of the junction keys `(entity, references around)` of all the ranks
+function _allunion(keys::AbstractVector{Tuple{Int32,Vector{Int32}}}, comm::MPI.Comm)
+  flat = Int32[]
+  for (e, refs) in keys
+    push!(flat, e, length(refs))
+    append!(flat, refs)
+  end
+  counts = MPI.Allgather(Cint(length(flat)), comm)
+  all_flat = Vector{Int32}(undef, sum(counts))
+  MPI.Allgatherv!(flat, MPI.VBuffer(all_flat, counts), comm)
+  union = Set{Tuple{Int32,Vector{Int32}}}()
+  i = 1
+  while i <= length(all_flat)
+    e, n = all_flat[i], all_flat[i+1]
+    push!(union, (e, all_flat[i+2:i+1+n]))
+    i += 2 + n
+  end
+  return collect(union)
 end

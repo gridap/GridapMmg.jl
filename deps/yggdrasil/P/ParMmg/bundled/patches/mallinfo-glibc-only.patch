@@ -1,0 +1,24 @@
+Use mallinfo() only with glibc: musl does not provide it.
+
+diff --git a/src/debug_pmmg.c b/src/debug_pmmg.c
+index ff364a1..eb937b4 100644
+--- a/src/debug_pmmg.c
++++ b/src/debug_pmmg.c
+@@ -24,7 +24,7 @@
+ #include "debug_pmmg.h"
+ #include <stdio.h> // fopen, fclose, fprintf
+ #include <stdlib.h> // abort
+-#ifdef __linux__
++#ifdef __GLIBC__
+ #include <malloc.h> // mallinfo
+ #endif
+ 
+@@ -742,7 +742,7 @@ void PMMG_dump_malloc_allocator_info( char *msg, int id )
+   snprintf(name,14+2*sizeof(int),"mem_info-%02d.txt", id );
+   fp = PMMG_my_fopen( name, "a" );
+ 
+-#ifdef __linux__
++#ifdef __GLIBC__
+   const int mb = 1024 * 1024;
+   struct mallinfo me = mallinfo();
+ 

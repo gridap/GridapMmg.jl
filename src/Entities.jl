@@ -11,7 +11,15 @@
 # d-dimensional (i.e. the face is not interior to a higher-dimensional entity):
 # corners, ridges, boundary/interface facets and all cells. Coming back, the
 # faces MMG returns recover their entity from their reference, and the
-# remaining faces inherit it from the faces around them.
+# remaining faces *inherit* it from the (d+1)-faces around them: the entity of
+# lowest dimension, then of lowest id (see `inherited_entity`).
+#
+# Inheritance fails where entities meet. For instance, the edges where an
+# internal surface meets the boundary belong to a boundary entity, but they are
+# surrounded by boundary and internal facets alike. Such faces are handed over
+# too, with the reference of a *junction*: an auxiliary d-dimensional entity
+# that stands for their original entity. Coming back, junctions are replaced by
+# the entities they stand for.
 
 const UNSET = Int32(0)
 
@@ -24,6 +32,7 @@ grouping them (as in a `FaceLabeling`).
 - `entity_to_dim::Dict{Int32,Int}`: dimension of each known entity. MMG faces
   whose reference is unknown become new entities when converting back to Gridap.
 - `tag_to_entities::Vector{Vector{Int32}}`, `tag_to_name::Vector{String}`: tags.
+- `junction_to_entity::Dict{Int32,Int32}`: the entity each junction stands for.
 
     Entities()
     Entities(labels::FaceLabeling)
@@ -35,9 +44,10 @@ struct Entities
   entity_to_dim::Dict{Int32,Int}
   tag_to_entities::Vector{Vector{Int32}}
   tag_to_name::Vector{String}
+  junction_to_entity::Dict{Int32,Int32}
 end
 
-Entities() = Entities(Dict{Int32,Int}(), Vector{Int32}[], String[])
+Entities() = Entities(Dict{Int32,Int}(), Vector{Int32}[], String[], Dict{Int32,Int32}())
 
 function Entities(labels::FaceLabeling)
   entity_to_dim = Dict{Int32,Int}()
@@ -45,7 +55,7 @@ function Entities(labels::FaceLabeling)
   for d in 0:num_dims(labels), e in unique(get_face_entity(labels, d))
     entity_to_dim[e] = d
   end
-  Entities(entity_to_dim, deepcopy(labels.tag_to_entities), copy(labels.tag_to_name))
+  Entities(entity_to_dim, deepcopy(labels.tag_to_entities), copy(labels.tag_to_name), Dict{Int32,Int32}())
 end
 
 entity_dim(ents::Entities, e::Integer) = get(ents.entity_to_dim, Int32(e), -1)
@@ -72,6 +82,27 @@ function add_entity!(ents::Entities, d::Integer, tags::AbstractString...)
   return e
 end
 
+"""
+    inherited_entity(ents::Entities, entities) -> entity
+
+The entity a face without reference inherits from the `entities` of the
+(d+1)-faces around it: the one of lowest dimension, then of lowest id. `UNSET`
+if there is none.
+"""
+function inherited_entity(ents::Entities, entities)
+  best, best_dim = UNSET, typemax(Int)
+  for e in entities
+    e == UNSET && continue
+    d = entity_dim(ents, e)
+    if d < best_dim || (d == best_dim && e < best)
+      best, best_dim = e, d
+    end
+  end
+  return best
+end
+
+original_entity(ents::Entities, e::Integer) = get(ents.junction_to_entity, Int32(e), Int32(e))
+
 face_name(d::Integer, Dc::Integer) = d == 0 ? "vertex" : d == Dc ? "cell" : d == Dc - 1 ? "facet" : "edge"
 
 # Gridap -> MMG
@@ -83,6 +114,66 @@ Whether a `d`-face with the given entity must be handed over to MMG: either
 it is a cell, or its entity is `d`-dimensional.
 """
 is_mmg_face(ents::Entities, d::Integer, Dc::Integer, e::Integer) = d == Dc || entity_dim(ents, e) == d
+
+"""
+    mmg_references(topo::GridTopology, labels::FaceLabeling, ents::Entities[, agree]) -> d_to_dface_to_ref
+
+The MMG reference of every face. The faces to hand over to MMG are those whose
+reference is `d`-dimensional (`is_mmg_face`): faces with a `d`-dimensional
+entity, and junctions.
+
+The other faces will inherit their entity back (`inherited_entity`). This
+function predicts it, dimension by dimension, and stores the prediction as
+their reference:
+- If the prediction is their entity, nothing to do.
+- If it is an entity of lower dimension, it is accepted: the face lies on that
+  entity, but was labeled with a larger one around it. This is common when
+  tags are added to facets only, e.g. the edges inside a tagged internal
+  surface keep the `interior` entity.
+- Otherwise, the face becomes a junction for its entity (see the top of this file).
+
+Junctions are identified by the face dimension, the entity they stand for and
+the references of the (d+1)-faces around them, and numbered in sorted order.
+Distributed meshes must agree on them: `agree(keys)` returns the union of
+`keys` over all the parts (by default, `keys`). New junctions are added to `ents`.
+"""
+function mmg_references(topo::GridTopology, labels::FaceLabeling, ents::Entities, agree=identity)
+  Dc = num_cell_dims(topo)
+  refs = [copy(get_face_entity(labels, d)) for d in 0:Dc]
+  for d in Dc-1:-1:0
+    dface_to_ufaces = get_faces(topo, d, d + 1)
+    dface_to_ref, uface_to_ref = refs[d+1], refs[d+2]
+    cache = array_cache(dface_to_ufaces)
+    ufaces(f) = getindex!(cache, dface_to_ufaces, f)
+    junction_faces = Int[]
+    for f in eachindex(dface_to_ref)
+      e = dface_to_ref[f]
+      entity_dim(ents, e) == d && continue
+      isempty(ufaces(f)) && continue
+      inherited = inherited_entity(ents, view(uface_to_ref, ufaces(f)))
+      original_entity(ents, inherited) == e && continue
+      if entity_dim(ents, e) > entity_dim(ents, original_entity(ents, inherited))
+        dface_to_ref[f] = inherited
+      else
+        push!(junction_faces, f)
+      end
+    end
+    key(f) = (Int32(dface_to_ref[f]), sort!(unique(uface_to_ref[ufaces(f)])))
+    keys = sort!(collect(agree(unique(key.(junction_faces)))))
+    key_to_junction = Dict(k => add_junction!(ents, d, first(k)) for k in keys)
+    for f in junction_faces
+      dface_to_ref[f] = key_to_junction[key(f)]
+    end
+  end
+  return refs
+end
+
+function add_junction!(ents::Entities, d::Integer, e::Integer)
+  j = max_entity(ents) + Int32(1)
+  ents.entity_to_dim[j] = d
+  ents.junction_to_entity[j] = e
+  return j
+end
 
 # MMG -> Gridap
 
@@ -191,7 +282,10 @@ function face_labeling(topo::GridTopology, data::MeshData{Dc}, ents::Entities, r
     end
   end
 
-  _propagate_entities!(d_to_dface_to_entity, topo)
+  _propagate_entities!(d_to_dface_to_entity, topo, ents)
+  for dface_to_entity in d_to_dface_to_entity
+    map!(e -> original_entity(ents, e), dface_to_entity, dface_to_entity)
+  end
   FaceLabeling(d_to_dface_to_entity, ents.tag_to_entities, ents.tag_to_name)
 end
 
@@ -204,23 +298,19 @@ function _find_faces(topo::GridTopology, d::Integer, face_vertices::Matrix{<:Int
   find_cell_to_faces(table, lface_to_lvertices, ones(Int8, n), get_faces(topo, 0, d)).data
 end
 
-# Unlabeled d-faces take the entity of the first labeled adjacent j-face, j > d
-function _propagate_entities!(d_to_dface_to_entity, topo::GridTopology)
+# Unlabeled d-faces inherit their entity from the (d+1)-faces around them,
+# which are already labeled: cells always are, and lower dimensions go after.
+function _propagate_entities!(d_to_dface_to_entity, topo::GridTopology, ents::Entities)
   Dc = num_cell_dims(topo)
-  for d in 0:Dc-1, j in d+1:Dc
-    dface_to_entity, jface_to_entity = d_to_dface_to_entity[d+1], d_to_dface_to_entity[j+1]
+  for d in Dc-1:-1:0
+    dface_to_entity, uface_to_entity = d_to_dface_to_entity[d+1], d_to_dface_to_entity[d+2]
     any(==(UNSET), dface_to_entity) || continue
-    dface_to_jfaces = get_faces(topo, d, j)
-    cache = array_cache(dface_to_jfaces)
+    dface_to_ufaces = get_faces(topo, d, d + 1)
+    cache = array_cache(dface_to_ufaces)
     for dface in eachindex(dface_to_entity)
       dface_to_entity[dface] == UNSET || continue
-      for jface in getindex!(cache, dface_to_jfaces, dface)
-        e = jface_to_entity[jface]
-        if e != UNSET
-          dface_to_entity[dface] = e
-          break
-        end
-      end
+      ufaces = getindex!(cache, dface_to_ufaces, dface)
+      dface_to_entity[dface] = inherited_entity(ents, view(uface_to_entity, ufaces))
     end
   end
   return d_to_dface_to_entity

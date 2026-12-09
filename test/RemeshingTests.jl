@@ -5,7 +5,7 @@ using Test
 using LinearAlgebra: norm
 using Gridap
 using Gridap.TensorValues: SymTensorValue
-using Gridap.Geometry: get_face_labeling, get_face_entity, add_tag!, get_grid_topology, get_faces, get_vertex_coordinates
+using Gridap.Geometry: get_face_labeling, get_face_entity, add_tag!, get_grid_topology, get_faces, get_vertex_coordinates, get_cell_coordinates
 using GridapMmg
 
 include("TestUtils.jl"); using .TestUtils
@@ -109,6 +109,54 @@ end
   model2 = remesh(model; hmax=0.1)
   @test measure(Triangulation(ReferenceFE{2}, model2; tags="mid")) ≈ 1
   @test tag_counts(model2, "mid")[3] > tag_counts(model, "mid")[3]
+  # The edges where "mid" meets the sides stay on the boundary
+  @test boundary_is_labeled(model2)
+  @test fe_error(model2) < 1e-10
+end
+
+@testset "Where entities meet" begin
+  # Internal surface z = 0.5 and two materials (x < 0.5), with the side faces
+  # renumbered so that ties between "mid" and the sides favor "mid"
+  for renumber_sides in (false, true)
+    model = unit_cube(4)
+    labels = get_face_labeling(model)
+    topo = get_grid_topology(model)
+    X = get_vertex_coordinates(topo)
+    face_to_entity = get_face_entity(labels, 2)
+    for (f, vs) in enumerate(get_faces(topo, 2, 0))
+      all(v -> X[v][3] == 0.5, vs) && (face_to_entity[f] = 101)
+    end
+    add_tag!(labels, "mid", [101])
+    cell_to_entity = get_face_entity(labels, 3)
+    for (c, xs) in enumerate(get_cell_coordinates(model))
+      sum(x -> x[1], xs) / 4 < 0.5 && (cell_to_entity[c] = 100)
+    end
+    add_tag!(labels, "left", [100])
+    if renumber_sides
+      for d in 0:2, (k, e) in enumerate(get_face_entity(labels, d))
+        21 <= e <= 26 && (get_face_entity(labels, d)[k] = e + 200)
+      end
+      for es in labels.tag_to_entities, k in eachindex(es)
+        21 <= es[k] <= 26 && (es[k] += 200)
+      end
+    end
+
+    # Junctions only where needed: the lines where "mid" meets the sides (if
+    # ties favor "mid") and the facets between materials. No extra corners.
+    ents = GridapMmg.Entities(labels)
+    data = MeshData(model, ents)
+    @test count(data.vertex_is_corner) == 8
+    @test length(ents.junction_to_entity) == (renumber_sides ? 7 : 1)
+
+    model2 = remesh(model; hmax=0.15)
+    @test measure(Triangulation(ReferenceFE{2}, model2; tags="mid")) ≈ 1
+    @test measure(Triangulation(model2; tags="left")) ≈ 0.5
+    @test boundary_is_labeled(model2)
+    @test fe_error(model2) < 1e-10
+    # The facets between materials keep their entity (the interior's)
+    Γ = InterfaceTriangulation(Triangulation(model2; tags="left"), Triangulation(model2; tags="interior"))
+    @test measure(Γ) ≈ 1
+  end
 end
 
 
