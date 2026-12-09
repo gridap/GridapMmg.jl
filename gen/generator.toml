@@ -1,0 +1,66 @@
+# Clang.jl options for generating the low-level MMG bindings.
+# See `gen/generator.jl` and https://github.com/JuliaInterop/Clang.jl for the
+# meaning of each entry.
+
+[general]
+library_name = "libmmg"
+# Each MMG component lives in its own shared library: route every header to it.
+library_names = { "libmmg2d\\.h" = "libmmg2d", "libmmg3d\\.h" = "libmmg3d", "libmmgs\\.h" = "libmmgs" }
+output_file_path = "../src/LibMMG/libmmg_api.jl"
+# The generated file is `include`d by `src/LibMMG/LibMMG.jl`, which owns the
+# module, the library handles and the hand-written bits (see prologue.jl).
+module_name = ""
+jll_pkg_name = ""
+# Export the C names, so that `using GridapMmg.LibMMG` reads like C.
+export_symbol_prefixes = ["MMG5_", "MMG2D_", "MMG3D_", "MMGS_", "MG_", "MMG_"]
+prologue_file_path = "./prologue.jl"
+epilogue_file_path = ""
+output_ignorelist = [
+  # Export/visibility macros
+  "MMG_DECL_EXPORT", "MMG_DECL_IMPORT", "MMG_DECL_HIDDEN",
+  "LIBMMG_EXPORT", "LIBMMG2D_EXPORT", "LIBMMG3D_EXPORT", "LIBMMGS_EXPORT",
+  "LIBMMG_EXPORT_H", "LIBMMG2D_EXPORT_H", "LIBMMG3D_EXPORT_H", "LIBMMGS_EXPORT_H",
+  "MMG_DYN_LIB", "MMG_POSIX", "MMG_GNU",
+  # Integer type macros: defined by hand in the prologue
+  "MMG5_int", "MMG5_INTMAX", "MMG5_PRId", "MMG5_SWAPBIN", "MMG5_abs",
+  # Global function pointers (not callable through ccall)
+  "MMG2D_doSol", "MMG3D_doSol", "MMGS_doSol",
+  "MMG3D_doSol_iso", "MMG3D_doSol_ani",
+  "MMGS_doSol_iso", "MMGS_doSol_ani",
+  "MMG2D_lenSedg", "MMG2D_compute_meshMetric",
+  # Function-like version macros (and an alias to one of them)
+  "MMG_VERSION_", "MMG_VERSION_EQ", "MMG_VERSION_LT", "MMG_VERSION_LE",
+  "MMG_VERSION_GT", "MMG_VERSION_GE",
+]
+use_julia_native_enum_type = false
+print_using_CEnum = false
+print_enum_as_integer = true
+use_deterministic_symbol = true
+is_local_header_only = true
+generate_isystem_symbols = false
+smart_de_anonymize = true
+skip_static_functions = true
+auto_mutability = false
+extract_c_comment_style = "doxygen"
+fold_single_line_comment = true
+struct_field_comment_style = "outofline"
+enumerator_comment_style = "outofline"
+show_c_function_prototype = true
+
+[codegen]
+use_julia_bool = true
+always_NUL_terminated_string = true
+is_function_strictly_typed = false
+opaque_func_arg_as_PtrCvoid = false
+opaque_as_mutable_struct = true
+use_ccall_macro = true
+# The few variadic functions (`*_Init_mesh`, `*_Free_*`) are wrapped by hand
+# in `src/LibMMG/variadic.jl`.
+wrap_variadic_function = false
+
+[codegen.macro]
+# Generate the simple `#define` constants (MMG5_SUCCESS, MG_ISO, ...).
+macro_mode = "basic"
+add_comment_for_skipped_macro = true
+ignore_header_guards = true
+ignore_pure_definition = true

@@ -1,0 +1,6 @@
+Manifest.toml
+/gen/Manifest.toml
+*.mesh
+*.meshb
+*.sol
+LocalPreferences.toml

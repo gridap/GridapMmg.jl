@@ -1,0 +1,60 @@
+# Clang.jl options for generating the low-level ParMmg bindings.
+# See `gen/generator.jl` and https://github.com/JuliaInterop/Clang.jl for the
+# meaning of each entry.
+
+[general]
+library_name = "libparmmg"
+output_file_path = "../../ext/GridapMmgDistributedExt/LibParMmg/libparmmg_api.jl"
+# The generated file is `include`d by `ext/GridapMmgDistributedExt/LibParMmg/LibParMmg.jl`, which owns
+# the module, the library handle and the hand-written bits (see prologue.jl).
+module_name = ""
+jll_pkg_name = ""
+# Export the C names, so that `using GridapParMmg.LibParMmg` reads like C.
+export_symbol_prefixes = ["PMMG_"]
+prologue_file_path = "./prologue.jl"
+epilogue_file_path = ""
+output_ignorelist = [
+  # Internal structures: the API only passes pointers to them, defined as
+  # opaque handles in the prologue.
+  "PMMG_Int_comm", "PMMG_pInt_comm", "PMMG_Ext_comm", "PMMG_pExt_comm",
+  "PMMG_Grp", "PMMG_pGrp", "PMMG_Info", "PMMG_Overlap", "PMMG_pOverlap",
+  "PMMG_ParMesh", "PMMG_pParMesh",
+  # Function-like version macros (and an alias to one of them)
+  "PMMG_VERSION_", "PMMG_VERSION_EQ", "PMMG_VERSION_LT", "PMMG_VERSION_LE",
+  "PMMG_VERSION_GT", "PMMG_VERSION_GE",
+  # Command-line helpers and function-pointer setup, not meant for library use
+  "PMMG_parsar", "PMMG_parsop", "PMMG_usage", "PMMG_defaultValues", "PMMG_setfunc",
+  # Formatting strings and build information
+  "PMMG_STR", "PMMG_GIT_BRANCH", "PMMG_GIT_COMMIT", "PMMG_GIT_DATE",
+]
+use_julia_native_enum_type = false
+print_using_CEnum = false
+print_enum_as_integer = true
+use_deterministic_symbol = true
+is_local_header_only = true
+generate_isystem_symbols = false
+smart_de_anonymize = true
+skip_static_functions = true
+auto_mutability = false
+extract_c_comment_style = "doxygen"
+fold_single_line_comment = true
+struct_field_comment_style = "outofline"
+enumerator_comment_style = "outofline"
+show_c_function_prototype = true
+
+[codegen]
+use_julia_bool = true
+always_NUL_terminated_string = true
+is_function_strictly_typed = false
+opaque_func_arg_as_PtrCvoid = false
+opaque_as_mutable_struct = true
+use_ccall_macro = true
+# The variadic functions (`PMMG_Init_parMesh`, `PMMG_Free_all`) are wrapped by
+# hand in `ext/GridapMmgDistributedExt/LibParMmg/variadic.jl`.
+wrap_variadic_function = false
+
+[codegen.macro]
+macro_mode = "basic"
+add_comment_for_skipped_macro = true
+ignore_header_guards = true
+ignore_pure_definition = true

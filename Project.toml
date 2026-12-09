@@ -1,0 +1,37 @@
+name = "GridapMmg"
+uuid = "4f17739d-5259-479d-94b3-ad517d38bc9b"
+version = "0.1.0"
+authors = ["Jordi Manyer <jordi.manyer@monash.edu>"]
+
+[deps]
+Gridap = "56d4f2e9-7ea1-5844-9cf6-b9c51ca7ce8e"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+MMG_jll = "86086c02-e288-5929-a127-40944b0018b7"
+Preferences = "21216c6a-2e73-6563-6e65-726566657250"
+
+[weakdeps]
+GridapDistributed = "f9701e48-63b3-45aa-9a63-9bc6c271f355"
+MPI = "da04e1cc-30fd-572f-bb4f-1f8673147195"
+PartitionedArrays = "5a9dfac6-5c52-46f7-8278-5e2210713be9"
+
+[extensions]
+GridapMmgDistributedExt = ["GridapDistributed", "MPI", "PartitionedArrays"]
+
+[compat]
+Gridap = "0.20"
+GridapDistributed = "0.4.18"
+LinearAlgebra = "1"
+MMG_jll = "5.8"
+MPI = "0.20"
+PartitionedArrays = "0.3.5"
+Preferences = "1"
+julia = "1.10"
+
+[extras]
+GridapDistributed = "f9701e48-63b3-45aa-9a63-9bc6c271f355"
+MPI = "da04e1cc-30fd-572f-bb4f-1f8673147195"
+PartitionedArrays = "5a9dfac6-5c52-46f7-8278-5e2210713be9"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["GridapDistributed", "MPI", "PartitionedArrays", "Test"]
