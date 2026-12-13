@@ -1,0 +1,42 @@
+name: CI
+
+# README.md and examples/ are not ignored: the tests run their code
+on:
+  push:
+    branches: [main, master]
+    tags: ['*']
+    paths-ignore:
+      - 'LICENSE.md'
+      - 'NEWS.md'
+      - 'docs/**'
+  pull_request:
+    paths-ignore:
+      - 'LICENSE.md'
+      - 'NEWS.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
+
+jobs:
+  test:
+    name: Julia ${{ matrix.version }} - ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {version: 'lts', os: ubuntu-latest}
+          - {version: '1',   os: ubuntu-latest}
+          - {version: '1',   os: macos-latest}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ matrix.version }}
+      - uses: julia-actions/cache@v3
+      - uses: julia-actions/julia-buildpkg@v1
+      # Without a ParMmg library, the parallel tests are skipped
+      - uses: julia-actions/julia-runtest@v1

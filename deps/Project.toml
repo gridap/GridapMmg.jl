@@ -1,5 +1,9 @@
 [deps]
 METIS_jll = "d00139f3-1899-568f-a2f0-47f597d42d70"
+MMG_jll = "86086c02-e288-5929-a127-40944b0018b7"
 MPICH_jll = "7cb0a576-ebde-5e09-9194-50597f1243b4"
 MPIPreferences = "3da0fdf6-3ccc-4f1b-acd9-58baa6c99267"
 Preferences = "21216c6a-2e73-6563-6e65-726566657250"
+
+[compat]
+MMG_jll = "5.8"

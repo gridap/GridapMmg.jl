@@ -27,9 +27,10 @@ PMMG_Free_all(PMMG_ARG_start, PMMG_ARG_ppParMesh, parmesh, PMMG_ARG_end)
 # The library
 
 There is no ParMmg JLL package yet. The path of `libparmmg` is read from the
-`libparmmg` preference of GridapMmg, which `deps/build_parmmg.jl` sets after
-building ParMmg against the MPI library MPI.jl uses. Changing it requires
-restarting Julia.
+`libparmmg` preference of GridapMmg (see `GridapMmg.use_parmmg_library`), which
+`deps/build_parmmg.jl` sets after building ParMmg against the MPI library
+MPI.jl uses and the MMG library GridapMmg uses. Changing it requires restarting
+Julia.
 
 ParMmg does not install signal handlers (unlike the MMG drivers, see
 GridapMmg), so no protection is needed around its calls.

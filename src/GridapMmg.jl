@@ -33,6 +33,7 @@ using Gridap.CellData: CellField, CellPoint, ReferenceDomain
 
 import Gridap.Geometry: num_cell_dims, num_point_dims, num_vertices, num_faces, num_cells, num_dims
 
+include("Libraries.jl")
 include("LibMMG/LibMMG.jl")
 using .LibMMG: MMG5_int, MMG5_pMesh, MMG5_pSol, MmgLibrary, MMG2D, MMG3D, MMGS, prefix, parameter, parameter_names
 using .LibMMG: MMG5_ARG_start, MMG5_ARG_end, MMG5_ARG_ppMesh, MMG5_ARG_ppMet, MMG5_ARG_ppLs
@@ -57,8 +58,8 @@ include("VertexFields.jl")
 include("Remeshing.jl")
 
 # Parallel remeshing with ParMmg lives in the `GridapMmgDistributedExt`
-# extension. There is no ParMmg JLL yet: the library path is a preference, read
-# here so that changing it triggers recompilation (see `deps/build_parmmg.jl`).
+# extension. There is no ParMmg JLL yet: the library path is a preference (see
+# `use_parmmg_library`), read here so that changing it triggers recompilation.
 const LIBPARMMG = @load_preference("libparmmg", "libparmmg")
 
 end # module

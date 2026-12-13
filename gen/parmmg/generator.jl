@@ -10,6 +10,7 @@
 # `deps/build_parmmg.jl`). Re-run after updating ParMmg.
 
 using Clang.Generators
+using MMG_jll
 using MPICH_jll
 using TOML
 
@@ -36,10 +37,10 @@ options["general"]["callback_documentation"] = (node, doc) -> filter(!is_fortran
 # Only the ParMmg API is emitted. The MPI and MMG headers it includes are
 # passed as system headers, which are parsed but not wrapped: MPI types come
 # from MPI.jl (see prologue.jl), and the few MMG constants the API uses (e.g.
-# `MMG5_Vertex`, `MMG5_Tensor`) from GridapMmg.LibMMG. ParMmg installs the MMG
-# headers next to its own, hence the symlink to isolate them.
-mmg_include = mktempdir()
-symlink(joinpath(INCLUDE_DIR, "mmg"), joinpath(mmg_include, "mmg"))
+# `MMG5_Vertex`, `MMG5_Tensor`) from GridapMmg.LibMMG. ParMmg links to MMG
+# dynamically and does not install MMG's headers: the public ones are the same
+# in every MMG 5.8 build, so those of the MMG_jll artifact are used.
+mmg_include = joinpath(MMG_jll.artifact_dir, "include")
 args = get_default_args()
 push!(args, "-I$(INCLUDE_DIR)/parmmg", "-isystem$(mmg_include)", "-isystem$(joinpath(MPICH_jll.artifact_dir, "include"))")
 

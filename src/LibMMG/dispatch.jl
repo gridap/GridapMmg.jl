@@ -22,21 +22,21 @@ abstract type MmgLibrary end
 """
     struct MMG2D <: MmgLibrary
 
-`libmmg2d`, for meshes of triangles in 2D.
+The MMG library for planar meshes of triangles (`MMG2D_*` functions, `mmg2d`).
 """
 struct MMG2D <: MmgLibrary end
 
 """
     struct MMG3D <: MmgLibrary
 
-`libmmg3d`, for meshes of tetrahedra in 3D.
+The MMG library for meshes of tetrahedra (`MMG3D_*` functions, `mmg3d`).
 """
 struct MMG3D <: MmgLibrary end
 
 """
     struct MMGS <: MmgLibrary
 
-`libmmgs`, for surface meshes of triangles in 3D.
+The MMG library for surface meshes of triangles in 3D (`MMGS_*` functions, `mmgs`).
 """
 struct MMGS <: MmgLibrary end
 
@@ -68,18 +68,22 @@ let
 end
 
 """
-    parameter(lib::MmgLibrary, name::Symbol) -> (kind, id)
+    parameter(lib::MmgLibrary, name::Symbol[, value]) -> (kind, id)
 
 Look up the MMG parameter `name` (e.g. `:hmax`, `:verbose`) of library `lib`.
 Returns `(:i, id)` for integer parameters (`<PREFIX>_IPARAM_<name>`), `(:d, id)`
 for real ones (`<PREFIX>_DPARAM_<name>`) and `nothing` if there is no such parameter.
+
+A few names are both (`xreg`: an integer switch and a real coefficient). Then
+`value` decides: a float selects the real parameter, anything else the integer one.
 """
-function parameter(lib::MmgLibrary, name::Symbol)
+function parameter(lib::MmgLibrary, name::Symbol, value=nothing)
   p = prefix(lib)
-  iname = Symbol(p, :_IPARAM_, name)
-  isdefined(@__MODULE__, iname) && return (:i, getfield(@__MODULE__, iname))
-  dname = Symbol(p, :_DPARAM_, name)
-  isdefined(@__MODULE__, dname) && return (:d, getfield(@__MODULE__, dname))
+  kinds = value isa AbstractFloat ? ((:d, :_DPARAM_), (:i, :_IPARAM_)) : ((:i, :_IPARAM_), (:d, :_DPARAM_))
+  for (kind, infix) in kinds
+    pname = Symbol(p, infix, name)
+    isdefined(@__MODULE__, pname) && return (kind, getfield(@__MODULE__, pname))
+  end
   return nothing
 end
 
@@ -91,5 +95,5 @@ Names of all the integer and real parameters accepted by library `lib`.
 function parameter_names(lib::MmgLibrary)
   rx = Regex("^$(prefix(lib))_[ID]PARAM_(.+)\$")
   matches = (match(rx, string(n)) for n in names(@__MODULE__; all=true))
-  sort!([Symbol(m.captures[1]) for m in matches if !isnothing(m)])
+  unique!(sort!([Symbol(m.captures[1]) for m in matches if !isnothing(m)]))
 end

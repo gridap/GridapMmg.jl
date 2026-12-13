@@ -1,9 +1,34 @@
+# Julia
 Manifest.toml
-/gen/Manifest.toml
+Manifest-v*.toml
+LocalPreferences.toml
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+/lcov.info
+
+# Documentation: build, and pages generated from README.md and examples/
+/docs/build/
+/docs/src/index.md
+/docs/src/examples/
+
+# Local MMG and ParMmg builds (deps/build_mmg.jl, deps/build_parmmg.jl)
+/deps/local/
+/deps/parmmg/
+
+# Output of the examples and tests
+/examples/output/
+*.vtu
+*.pvtu
+*.vtk
+*.pvd
 *.mesh
 *.meshb
 *.sol
-LocalPreferences.toml
-/deps/parmmg/Manifest.toml
-/deps/parmmg/install/
-/deps/parmmg/build/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

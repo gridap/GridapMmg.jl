@@ -3,9 +3,9 @@
 # meaning of each entry.
 
 [general]
+# Every binding calls the combined library, which holds the three MMG
+# components. ParMmg links to the same library, so a process loads one MMG.
 library_name = "libmmg"
-# Each MMG component lives in its own shared library: route every header to it.
-library_names = { "libmmg2d\\.h" = "libmmg2d", "libmmg3d\\.h" = "libmmg3d", "libmmgs\\.h" = "libmmgs" }
 output_file_path = "../src/LibMMG/libmmg_api.jl"
 # The generated file is `include`d by `src/LibMMG/LibMMG.jl`, which owns the
 # module, the library handles and the hand-written bits (see prologue.jl).

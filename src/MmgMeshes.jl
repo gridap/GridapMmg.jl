@@ -244,7 +244,7 @@ end
 
 function set_parameter!(m::MmgMesh, name::Symbol, value)
   lib = m.lib
-  param = parameter(lib, name)
+  param = parameter(lib, name, value)
   if isnothing(param)
     error("Unknown MMG parameter `$name` for $(prefix(lib)). Valid parameters: $(join(parameter_names(lib), ", "))")
   end

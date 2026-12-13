@@ -12,4 +12,10 @@ else
       @test success(pipeline(cmd; stdout, stderr))
     end
   end
+  # The parallel example of `examples/`
+  example = joinpath(@__DIR__, "..", "..", "examples", "parallel_remeshing.jl")
+  cmd = `$(mpiexec()) -n 2 $(Base.julia_cmd()) --project=$(Base.active_project()) $example`
+  @testset "Example" begin
+    @test success(pipeline(cmd; stdout, stderr))
+  end
 end

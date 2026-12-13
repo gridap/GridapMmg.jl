@@ -10,6 +10,10 @@
 #
 # Caveat: signal handlers are process-wide. While MMG runs, a GC triggered by
 # another Julia thread, or a Ctrl-C, reaches MMG's handlers.
+#
+# MMG builds patched with `deps/patches/mmg-lib-no-signal-handlers.patch` (see
+# `deps/build_mmg.jl`) do not install handlers. For them this is a harmless
+# save and restore, kept for the MMG_jll builds that still do.
 
 # SIGINT, SIGILL, SIGABRT, SIGBUS, SIGFPE, SIGSEGV, SIGTERM
 const HANDLED_SIGNALS = Cint.((2, 4, 6, Sys.islinux() ? 7 : 10, 8, 11, 15))

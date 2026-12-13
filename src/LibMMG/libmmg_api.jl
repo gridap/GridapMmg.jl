@@ -831,7 +831,7 @@ LIBMMG2D_EXPORT void MMG2D_Init_fileNames(MMG5_pMesh mesh, MMG5_pSol sol);
 ```
 """
 function MMG2D_Init_fileNames(mesh, sol)
-    @ccall libmmg2d.MMG2D_Init_fileNames(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
+    @ccall libmmg.MMG2D_Init_fileNames(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
 end
 
 """
@@ -848,7 +848,7 @@ LIBMMG2D_EXPORT void MMG2D_Init_parameters(MMG5_pMesh mesh);
 ```
 """
 function MMG2D_Init_parameters(mesh)
-    @ccall libmmg2d.MMG2D_Init_parameters(mesh::MMG5_pMesh)::Cvoid
+    @ccall libmmg.MMG2D_Init_parameters(mesh::MMG5_pMesh)::Cvoid
 end
 
 """
@@ -868,7 +868,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_inputMeshName(MMG5_pMesh mesh, const char* meshin)
 ```
 """
 function MMG2D_Set_inputMeshName(mesh, meshin)
-    @ccall libmmg2d.MMG2D_Set_inputMeshName(mesh::MMG5_pMesh, meshin::Cstring)::Cint
+    @ccall libmmg.MMG2D_Set_inputMeshName(mesh::MMG5_pMesh, meshin::Cstring)::Cint
 end
 
 """
@@ -888,7 +888,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_outputMeshName(MMG5_pMesh mesh, const char* meshou
 ```
 """
 function MMG2D_Set_outputMeshName(mesh, meshout)
-    @ccall libmmg2d.MMG2D_Set_outputMeshName(mesh::MMG5_pMesh, meshout::Cstring)::Cint
+    @ccall libmmg.MMG2D_Set_outputMeshName(mesh::MMG5_pMesh, meshout::Cstring)::Cint
 end
 
 """
@@ -909,7 +909,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_inputSolName(MMG5_pMesh mesh,MMG5_pSol sol, const 
 ```
 """
 function MMG2D_Set_inputSolName(mesh, sol, solin)
-    @ccall libmmg2d.MMG2D_Set_inputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solin::Cstring)::Cint
+    @ccall libmmg.MMG2D_Set_inputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solin::Cstring)::Cint
 end
 
 """
@@ -930,7 +930,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_outputSolName(MMG5_pMesh mesh,MMG5_pSol sol, const
 ```
 """
 function MMG2D_Set_outputSolName(mesh, sol, solout)
-    @ccall libmmg2d.MMG2D_Set_outputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solout::Cstring)::Cint
+    @ccall libmmg.MMG2D_Set_outputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solout::Cstring)::Cint
 end
 
 """
@@ -950,7 +950,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_inputParamName(MMG5_pMesh mesh, const char* fparam
 ```
 """
 function MMG2D_Set_inputParamName(mesh, fparamin)
-    @ccall libmmg2d.MMG2D_Set_inputParamName(mesh::MMG5_pMesh, fparamin::Cstring)::Cint
+    @ccall libmmg.MMG2D_Set_inputParamName(mesh::MMG5_pMesh, fparamin::Cstring)::Cint
 end
 
 """
@@ -972,7 +972,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_iparameter(MMG5_pMesh mesh, MMG5_pSol sol, int ipa
 ```
 """
 function MMG2D_Set_iparameter(mesh, sol, iparam, val)
-    @ccall libmmg2d.MMG2D_Set_iparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, iparam::Cint, val::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_iparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, iparam::Cint, val::Int32)::Cint
 end
 
 """
@@ -994,7 +994,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_dparameter(MMG5_pMesh mesh, MMG5_pSol sol, int dpa
 ```
 """
 function MMG2D_Set_dparameter(mesh, sol, dparam, val)
-    @ccall libmmg2d.MMG2D_Set_dparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, dparam::Cint, val::Cdouble)::Cint
+    @ccall libmmg.MMG2D_Set_dparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, dparam::Cint, val::Cdouble)::Cint
 end
 
 """
@@ -1021,7 +1021,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_localParameter(MMG5_pMesh mesh, MMG5_pSol sol, int
 ```
 """
 function MMG2D_Set_localParameter(mesh, sol, typ, ref, hmin, hmax, hausd)
-    @ccall libmmg2d.MMG2D_Set_localParameter(mesh::MMG5_pMesh, sol::MMG5_pSol, typ::Cint, ref::Int32, hmin::Cdouble, hmax::Cdouble, hausd::Cdouble)::Cint
+    @ccall libmmg.MMG2D_Set_localParameter(mesh::MMG5_pMesh, sol::MMG5_pSol, typ::Cint, ref::Int32, hmin::Cdouble, hmax::Cdouble, hausd::Cdouble)::Cint
 end
 
 """
@@ -1047,7 +1047,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_multiMat(MMG5_pMesh mesh, MMG5_pSol sol,MMG5_int r
 ```
 """
 function MMG2D_Set_multiMat(mesh, sol, ref, split, rmin, rplus)
-    @ccall libmmg2d.MMG2D_Set_multiMat(mesh::MMG5_pMesh, sol::MMG5_pSol, ref::Int32, split::Cint, rmin::Int32, rplus::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_multiMat(mesh::MMG5_pMesh, sol::MMG5_pSol, ref::Int32, split::Cint, rmin::Int32, rplus::Int32)::Cint
 end
 
 """
@@ -1070,7 +1070,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_lsBaseReference(MMG5_pMesh mesh, MMG5_pSol sol,MMG
 ```
 """
 function MMG2D_Set_lsBaseReference(mesh, sol, br)
-    @ccall libmmg2d.MMG2D_Set_lsBaseReference(mesh::MMG5_pMesh, sol::MMG5_pSol, br::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_lsBaseReference(mesh::MMG5_pMesh, sol::MMG5_pSol, br::Int32)::Cint
 end
 
 """
@@ -1095,7 +1095,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_meshSize(MMG5_pMesh mesh, MMG5_int np, MMG5_int nt
 ```
 """
 function MMG2D_Set_meshSize(mesh, np, nt, nquad, na)
-    @ccall libmmg2d.MMG2D_Set_meshSize(mesh::MMG5_pMesh, np::Int32, nt::Int32, nquad::Int32, na::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_meshSize(mesh::MMG5_pMesh, np::Int32, nt::Int32, nquad::Int32, na::Int32)::Cint
 end
 
 """
@@ -1120,7 +1120,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_solSize(MMG5_pMesh mesh, MMG5_pSol sol, int typEnt
 ```
 """
 function MMG2D_Set_solSize(mesh, sol, typEntity, np, typSol)
-    @ccall libmmg2d.MMG2D_Set_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Cint, np::Int32, typSol::Cint)::Cint
+    @ccall libmmg.MMG2D_Set_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Cint, np::Int32, typSol::Cint)::Cint
 end
 
 """
@@ -1145,7 +1145,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_solsAtVerticesSize(MMG5_pMesh mesh, MMG5_pSol *sol
 ```
 """
 function MMG2D_Set_solsAtVerticesSize(mesh, sol, nsols, nentities, typSol)
-    @ccall libmmg2d.MMG2D_Set_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Cint, nentities::Int32, typSol::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Set_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Cint, nentities::Int32, typSol::Ptr{Cint})::Cint
 end
 
 """
@@ -1170,7 +1170,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_vertex(MMG5_pMesh mesh, double c0, double c1, MMG5
 ```
 """
 function MMG2D_Set_vertex(mesh, c0, c1, ref, pos)
-    @ccall libmmg2d.MMG2D_Set_vertex(mesh::MMG5_pMesh, c0::Cdouble, c1::Cdouble, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_vertex(mesh::MMG5_pMesh, c0::Cdouble, c1::Cdouble, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -1200,7 +1200,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_vertices(MMG5_pMesh mesh, double *vertices,MMG5_in
 ```
 """
 function MMG2D_Set_vertices(mesh, vertices, refs)
-    @ccall libmmg2d.MMG2D_Set_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMG2D_Set_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -1223,7 +1223,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_corner(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG2D_Set_corner(mesh, k)
-    @ccall libmmg2d.MMG2D_Set_corner(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_corner(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -1246,7 +1246,7 @@ LIBMMG2D_EXPORT int MMG2D_Unset_corner(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG2D_Unset_corner(mesh, k)
-    @ccall libmmg2d.MMG2D_Unset_corner(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG2D_Unset_corner(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -1268,7 +1268,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_requiredVertex(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG2D_Set_requiredVertex(mesh, k)
-    @ccall libmmg2d.MMG2D_Set_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -1290,7 +1290,7 @@ LIBMMG2D_EXPORT int MMG2D_Unset_requiredVertex(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG2D_Unset_requiredVertex(mesh, k)
-    @ccall libmmg2d.MMG2D_Unset_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG2D_Unset_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -1316,7 +1316,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_triangle(MMG5_pMesh mesh, MMG5_int v0, MMG5_int v1
 ```
 """
 function MMG2D_Set_triangle(mesh, v0, v1, v2, ref, pos)
-    @ccall libmmg2d.MMG2D_Set_triangle(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_triangle(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -1351,7 +1351,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_triangles(MMG5_pMesh mesh, MMG5_int *tria, MMG5_in
 ```
 """
 function MMG2D_Set_triangles(mesh, tria, refs)
-    @ccall libmmg2d.MMG2D_Set_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMG2D_Set_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -1371,7 +1371,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_requiredTriangle(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG2D_Set_requiredTriangle(mesh, k)
-    @ccall libmmg2d.MMG2D_Set_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -1391,7 +1391,7 @@ LIBMMG2D_EXPORT int MMG2D_Unset_requiredTriangle(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG2D_Unset_requiredTriangle(mesh, k)
-    @ccall libmmg2d.MMG2D_Unset_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG2D_Unset_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -1418,7 +1418,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_quadrilateral(MMG5_pMesh mesh, MMG5_int v0, MMG5_i
 ```
 """
 function MMG2D_Set_quadrilateral(mesh, v0, v1, v2, v3, ref, pos)
-    @ccall libmmg2d.MMG2D_Set_quadrilateral(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, v3::Int32, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_quadrilateral(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, v3::Int32, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -1452,7 +1452,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_quadrilaterals(MMG5_pMesh mesh, MMG5_int *quadra, 
 ```
 """
 function MMG2D_Set_quadrilaterals(mesh, quadra, refs)
-    @ccall libmmg2d.MMG2D_Set_quadrilaterals(mesh::MMG5_pMesh, quadra::Ptr{Int32}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMG2D_Set_quadrilaterals(mesh::MMG5_pMesh, quadra::Ptr{Int32}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -1477,7 +1477,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_edge(MMG5_pMesh mesh, MMG5_int v0, MMG5_int v1, MM
 ```
 """
 function MMG2D_Set_edge(mesh, v0, v1, ref, pos)
-    @ccall libmmg2d.MMG2D_Set_edge(mesh::MMG5_pMesh, v0::Int32, v1::Int32, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_edge(mesh::MMG5_pMesh, v0::Int32, v1::Int32, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -1510,7 +1510,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_edges(MMG5_pMesh mesh, MMG5_int *edges, MMG5_int* 
 ```
 """
 function MMG2D_Set_edges(mesh, edges, refs)
-    @ccall libmmg2d.MMG2D_Set_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMG2D_Set_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -1530,7 +1530,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_requiredEdge(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG2D_Set_requiredEdge(mesh, k)
-    @ccall libmmg2d.MMG2D_Set_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -1550,7 +1550,7 @@ LIBMMG2D_EXPORT int MMG2D_Unset_requiredEdge(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG2D_Unset_requiredEdge(mesh, k)
-    @ccall libmmg2d.MMG2D_Unset_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG2D_Unset_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -1570,7 +1570,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_parallelEdge(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG2D_Set_parallelEdge(mesh, k)
-    @ccall libmmg2d.MMG2D_Set_parallelEdge(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_parallelEdge(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -1593,7 +1593,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_scalarSol(MMG5_pSol met, double s, MMG5_int pos);
 ```
 """
 function MMG2D_Set_scalarSol(met, s, pos)
-    @ccall libmmg2d.MMG2D_Set_scalarSol(met::MMG5_pSol, s::Cdouble, pos::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_scalarSol(met::MMG5_pSol, s::Cdouble, pos::Int32)::Cint
 end
 
 """
@@ -1613,7 +1613,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_scalarSols(MMG5_pSol met, double *s);
 ```
 """
 function MMG2D_Set_scalarSols(met, s)
-    @ccall libmmg2d.MMG2D_Set_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG2D_Set_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -1643,7 +1643,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_vectorSol(MMG5_pSol met, double vx,double vy, MMG5
 ```
 """
 function MMG2D_Set_vectorSol(met, vx, vy, pos)
-    @ccall libmmg2d.MMG2D_Set_vectorSol(met::MMG5_pSol, vx::Cdouble, vy::Cdouble, pos::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_vectorSol(met::MMG5_pSol, vx::Cdouble, vy::Cdouble, pos::Int32)::Cint
 end
 
 """
@@ -1665,7 +1665,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_vectorSols(MMG5_pSol met, double *sols);
 ```
 """
 function MMG2D_Set_vectorSols(met, sols)
-    @ccall libmmg2d.MMG2D_Set_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG2D_Set_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -1690,7 +1690,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_tensorSol(MMG5_pSol met, double m11, double m12, d
 ```
 """
 function MMG2D_Set_tensorSol(met, m11, m12, m22, pos)
-    @ccall libmmg2d.MMG2D_Set_tensorSol(met::MMG5_pSol, m11::Cdouble, m12::Cdouble, m22::Cdouble, pos::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_tensorSol(met::MMG5_pSol, m11::Cdouble, m12::Cdouble, m22::Cdouble, pos::Int32)::Cint
 end
 
 """
@@ -1712,7 +1712,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_tensorSols(MMG5_pSol met, double *sols);
 ```
 """
 function MMG2D_Set_tensorSols(met, sols)
-    @ccall libmmg2d.MMG2D_Set_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG2D_Set_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -1736,7 +1736,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_ithSol_inSolsAtVertices(MMG5_pSol sol,int i, doubl
 ```
 """
 function MMG2D_Set_ithSol_inSolsAtVertices(sol, i, s, pos)
-    @ccall libmmg2d.MMG2D_Set_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
+    @ccall libmmg.MMG2D_Set_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
 end
 
 """
@@ -1759,7 +1759,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_ithSols_inSolsAtVertices(MMG5_pSol sol,int i, doub
 ```
 """
 function MMG2D_Set_ithSols_inSolsAtVertices(sol, i, s)
-    @ccall libmmg2d.MMG2D_Set_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG2D_Set_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -1784,7 +1784,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_meshSize(MMG5_pMesh mesh, MMG5_int* np, MMG5_int* 
 ```
 """
 function MMG2D_Get_meshSize(mesh, np, nt, nquad, na)
-    @ccall libmmg2d.MMG2D_Get_meshSize(mesh::MMG5_pMesh, np::Ptr{Int32}, nt::Ptr{Int32}, nquad::Ptr{Int32}, na::Ptr{Int32})::Cint
+    @ccall libmmg.MMG2D_Get_meshSize(mesh::MMG5_pMesh, np::Ptr{Int32}, nt::Ptr{Int32}, nquad::Ptr{Int32}, na::Ptr{Int32})::Cint
 end
 
 """
@@ -1807,7 +1807,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_solSize(MMG5_pMesh mesh, MMG5_pSol sol, int* typEn
 ```
 """
 function MMG2D_Get_solSize(mesh, sol, typEntity, np, typSol)
-    @ccall libmmg2d.MMG2D_Get_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Ptr{Cint}, np::Ptr{Int32}, typSol::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Ptr{Cint}, np::Ptr{Int32}, typSol::Ptr{Cint})::Cint
 end
 
 """
@@ -1829,7 +1829,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_solsAtVerticesSize(MMG5_pMesh mesh, MMG5_pSol* sol
 ```
 """
 function MMG2D_Get_solsAtVerticesSize(mesh, sol, nsols, nentities, typSol)
-    @ccall libmmg2d.MMG2D_Get_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Ptr{Cint}, nentities::Ptr{Int32}, typSol::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Ptr{Cint}, nentities::Ptr{Int32}, typSol::Ptr{Cint})::Cint
 end
 
 """
@@ -1855,7 +1855,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_vertex(MMG5_pMesh mesh, double* c0, double* c1, MM
 ```
 """
 function MMG2D_Get_vertex(mesh, c0, c1, ref, isCorner, isRequired)
-    @ccall libmmg2d.MMG2D_Get_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -1882,7 +1882,7 @@ LIBMMG2D_EXPORT int MMG2D_GetByIdx_vertex(MMG5_pMesh mesh, double* c0, double* c
 ```
 """
 function MMG2D_GetByIdx_vertex(mesh, c0, c1, ref, isCorner, isRequired, idx)
-    @ccall libmmg2d.MMG2D_GetByIdx_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint}, idx::Int32)::Cint
+    @ccall libmmg.MMG2D_GetByIdx_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint}, idx::Int32)::Cint
 end
 
 """
@@ -1929,7 +1929,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_vertices(MMG5_pMesh mesh, double* vertices, MMG5_i
 ```
 """
 function MMG2D_Get_vertices(mesh, vertices, refs, areCorners, areRequired)
-    @ccall libmmg2d.MMG2D_Get_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32}, areCorners::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32}, areCorners::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -1955,7 +1955,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_triangle(MMG5_pMesh mesh, MMG5_int* v0, MMG5_int* 
 ```
 """
 function MMG2D_Get_triangle(mesh, v0, v1, v2, ref, isRequired)
-    @ccall libmmg2d.MMG2D_Get_triangle(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_triangle(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -1995,7 +1995,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_triangles(MMG5_pMesh mesh, MMG5_int* tria, MMG5_in
 ```
 """
 function MMG2D_Get_triangles(mesh, tria, refs, areRequired)
-    @ccall libmmg2d.MMG2D_Get_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -2022,7 +2022,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_quadrilateral(MMG5_pMesh mesh, MMG5_int* v0, MMG5_
 ```
 """
 function MMG2D_Get_quadrilateral(mesh, v0, v1, v2, v3, ref, isRequired)
-    @ccall libmmg2d.MMG2D_Get_quadrilateral(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, v3::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_quadrilateral(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, v3::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -2063,7 +2063,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_quadrilaterals(MMG5_pMesh mesh, MMG5_int* quadra,M
 ```
 """
 function MMG2D_Get_quadrilaterals(mesh, quadra, refs, areRequired)
-    @ccall libmmg2d.MMG2D_Get_quadrilaterals(mesh::MMG5_pMesh, quadra::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_quadrilaterals(mesh::MMG5_pMesh, quadra::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -2089,7 +2089,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_edge(MMG5_pMesh mesh, MMG5_int* e0, MMG5_int* e1, 
 ```
 """
 function MMG2D_Get_edge(mesh, e0, e1, ref, isRidge, isRequired)
-    @ccall libmmg2d.MMG2D_Get_edge(mesh::MMG5_pMesh, e0::Ptr{Int32}, e1::Ptr{Int32}, ref::Ptr{Int32}, isRidge::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_edge(mesh::MMG5_pMesh, e0::Ptr{Int32}, e1::Ptr{Int32}, ref::Ptr{Int32}, isRidge::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -2125,7 +2125,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_edges(MMG5_pMesh mesh,MMG5_int *edges,MMG5_int* re
 ```
 """
 function MMG2D_Get_edges(mesh, edges, refs, areRidges, areRequired)
-    @ccall libmmg2d.MMG2D_Get_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32}, areRidges::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32}, areRidges::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -2148,7 +2148,7 @@ LIBMMG2D_EXPORT double MMG2D_Get_triangleQuality(MMG5_pMesh mesh,MMG5_pSol met, 
 ```
 """
 function MMG2D_Get_triangleQuality(mesh, met, k)
-    @ccall libmmg2d.MMG2D_Get_triangleQuality(mesh::MMG5_pMesh, met::MMG5_pSol, k::Int32)::Cdouble
+    @ccall libmmg.MMG2D_Get_triangleQuality(mesh::MMG5_pMesh, met::MMG5_pSol, k::Int32)::Cdouble
 end
 
 """
@@ -2170,7 +2170,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_scalarSol(MMG5_pSol met, double* s);
 ```
 """
 function MMG2D_Get_scalarSol(met, s)
-    @ccall libmmg2d.MMG2D_Get_scalarSol(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG2D_Get_scalarSol(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -2190,7 +2190,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_scalarSols(MMG5_pSol met, double* s);
 ```
 """
 function MMG2D_Get_scalarSols(met, s)
-    @ccall libmmg2d.MMG2D_Get_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG2D_Get_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -2219,7 +2219,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_vectorSol(MMG5_pSol met, double* vx, double* vy);
 ```
 """
 function MMG2D_Get_vectorSol(met, vx, vy)
-    @ccall libmmg2d.MMG2D_Get_vectorSol(met::MMG5_pSol, vx::Ptr{Cdouble}, vy::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG2D_Get_vectorSol(met::MMG5_pSol, vx::Ptr{Cdouble}, vy::Ptr{Cdouble})::Cint
 end
 
 """
@@ -2243,7 +2243,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_vectorSols(MMG5_pSol met, double* sols);
 ```
 """
 function MMG2D_Get_vectorSols(met, sols)
-    @ccall libmmg2d.MMG2D_Get_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG2D_Get_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -2267,7 +2267,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_tensorSol(MMG5_pSol met, double *m11,double *m12,d
 ```
 """
 function MMG2D_Get_tensorSol(met, m11, m12, m22)
-    @ccall libmmg2d.MMG2D_Get_tensorSol(met::MMG5_pSol, m11::Ptr{Cdouble}, m12::Ptr{Cdouble}, m22::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG2D_Get_tensorSol(met::MMG5_pSol, m11::Ptr{Cdouble}, m12::Ptr{Cdouble}, m22::Ptr{Cdouble})::Cint
 end
 
 """
@@ -2287,7 +2287,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_tensorSols(MMG5_pSol met, double *sols);
 ```
 """
 function MMG2D_Get_tensorSols(met, sols)
-    @ccall libmmg2d.MMG2D_Get_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG2D_Get_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -2311,7 +2311,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_ithSol_inSolsAtVertices(MMG5_pSol sol,int i, doubl
 ```
 """
 function MMG2D_Get_ithSol_inSolsAtVertices(sol, i, s, pos)
-    @ccall libmmg2d.MMG2D_Get_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
+    @ccall libmmg.MMG2D_Get_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
 end
 
 """
@@ -2334,7 +2334,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_ithSols_inSolsAtVertices(MMG5_pSol sol,int i, doub
 ```
 """
 function MMG2D_Get_ithSols_inSolsAtVertices(sol, i, s)
-    @ccall libmmg2d.MMG2D_Get_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG2D_Get_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -2356,7 +2356,7 @@ LIBMMG2D_EXPORT int MMG2D_Chk_meshData(MMG5_pMesh mesh,MMG5_pSol met);
 ```
 """
 function MMG2D_Chk_meshData(mesh, met)
-    @ccall libmmg2d.MMG2D_Chk_meshData(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
+    @ccall libmmg.MMG2D_Chk_meshData(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
 end
 
 """
@@ -2376,7 +2376,7 @@ LIBMMG2D_EXPORT int MMG2D_Free_allSols(MMG5_pMesh mesh,MMG5_pSol *sol);
 ```
 """
 function MMG2D_Free_allSols(mesh, sol)
-    @ccall libmmg2d.MMG2D_Free_allSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol})::Cint
+    @ccall libmmg.MMG2D_Free_allSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol})::Cint
 end
 
 """
@@ -2396,7 +2396,7 @@ LIBMMG2D_EXPORT int MMG2D_loadMesh(MMG5_pMesh mesh,const char * filename);
 ```
 """
 function MMG2D_loadMesh(mesh, filename)
-    @ccall libmmg2d.MMG2D_loadMesh(mesh::MMG5_pMesh, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadMesh(mesh::MMG5_pMesh, filename::Cstring)::Cint
 end
 
 """
@@ -2420,7 +2420,7 @@ LIBMMG2D_EXPORT int MMG2D_loadVtpMesh(MMG5_pMesh mesh,MMG5_pSol met,MMG5_pSol so
 ```
 """
 function MMG2D_loadVtpMesh(mesh, met, sol, filename)
-    @ccall libmmg2d.MMG2D_loadVtpMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadVtpMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2443,7 +2443,7 @@ LIBMMG2D_EXPORT int MMG2D_loadVtpMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG2D_loadVtpMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_loadVtpMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadVtpMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -2467,7 +2467,7 @@ LIBMMG2D_EXPORT int MMG2D_loadVtuMesh(MMG5_pMesh mesh,MMG5_pSol met,MMG5_pSol so
 ```
 """
 function MMG2D_loadVtuMesh(mesh, met, sol, filename)
-    @ccall libmmg2d.MMG2D_loadVtuMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadVtuMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2490,7 +2490,7 @@ LIBMMG2D_EXPORT int MMG2D_loadVtuMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG2D_loadVtuMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_loadVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -2514,7 +2514,7 @@ LIBMMG2D_EXPORT int MMG2D_loadVtkMesh(MMG5_pMesh mesh,MMG5_pSol met,MMG5_pSol so
 ```
 """
 function MMG2D_loadVtkMesh(mesh, met, sol, filename)
-    @ccall libmmg2d.MMG2D_loadVtkMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadVtkMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2537,7 +2537,7 @@ LIBMMG2D_EXPORT int MMG2D_loadVtkMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG2D_loadVtkMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_loadVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -2560,7 +2560,7 @@ LIBMMG2D_EXPORT int MMG2D_loadMshMesh(MMG5_pMesh mesh,MMG5_pSol sol,const char *
 ```
 """
 function MMG2D_loadMshMesh(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_loadMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2583,7 +2583,7 @@ LIBMMG2D_EXPORT int MMG2D_loadMshMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG2D_loadMshMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_loadMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -2606,7 +2606,7 @@ LIBMMG2D_EXPORT int MMG2D_loadSol(MMG5_pMesh mesh,MMG5_pSol sol,const char * fil
 ```
 """
 function MMG2D_loadSol(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_loadSol(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadSol(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2628,7 +2628,7 @@ LIBMMG2D_EXPORT int MMG2D_loadGenericMesh(MMG5_pMesh mesh,MMG5_pSol met,MMG5_pSo
 ```
 """
 function MMG2D_loadGenericMesh(mesh, met, sol, filename)
-    @ccall libmmg2d.MMG2D_loadGenericMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadGenericMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2651,7 +2651,7 @@ LIBMMG2D_EXPORT int MMG2D_loadAllSols(MMG5_pMesh mesh,MMG5_pSol *sol, const char
 ```
 """
 function MMG2D_loadAllSols(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_loadAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -2663,7 +2663,7 @@ LIBMMG2D_EXPORT int MMG2D_loadVect(MMG5_pMesh ,char *);
 ```
 """
 function MMG2D_loadVect(arg1, arg2)
-    @ccall libmmg2d.MMG2D_loadVect(arg1::MMG5_pMesh, arg2::Cstring)::Cint
+    @ccall libmmg.MMG2D_loadVect(arg1::MMG5_pMesh, arg2::Cstring)::Cint
 end
 
 """
@@ -2683,7 +2683,7 @@ LIBMMG2D_EXPORT int MMG2D_saveMesh(MMG5_pMesh ,const char *);
 ```
 """
 function MMG2D_saveMesh(arg1, arg2)
-    @ccall libmmg2d.MMG2D_saveMesh(arg1::MMG5_pMesh, arg2::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveMesh(arg1::MMG5_pMesh, arg2::Cstring)::Cint
 end
 
 """
@@ -2706,7 +2706,7 @@ LIBMMG2D_EXPORT int MMG2D_saveMshMesh(MMG5_pMesh mesh,MMG5_pSol sol,const char *
 ```
 """
 function MMG2D_saveMshMesh(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_saveMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2729,7 +2729,7 @@ LIBMMG2D_EXPORT int MMG2D_saveMshMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG2D_saveMshMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_saveMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -2752,7 +2752,7 @@ LIBMMG2D_EXPORT int MMG2D_saveVtkMesh(MMG5_pMesh mesh,MMG5_pSol sol,const char *
 ```
 """
 function MMG2D_saveVtkMesh(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_saveVtkMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveVtkMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2775,7 +2775,7 @@ LIBMMG2D_EXPORT int MMG2D_saveVtkMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG2D_saveVtkMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_saveVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -2798,7 +2798,7 @@ LIBMMG2D_EXPORT int MMG2D_saveVtuMesh(MMG5_pMesh mesh,MMG5_pSol sol,const char *
 ```
 """
 function MMG2D_saveVtuMesh(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_saveVtuMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveVtuMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2821,7 +2821,7 @@ LIBMMG2D_EXPORT int MMG2D_saveVtuMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG2D_saveVtuMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_saveVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -2844,7 +2844,7 @@ LIBMMG2D_EXPORT int MMG2D_saveVtpMesh(MMG5_pMesh mesh,MMG5_pSol sol,const char *
 ```
 """
 function MMG2D_saveVtpMesh(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_saveVtpMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveVtpMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2867,7 +2867,7 @@ LIBMMG2D_EXPORT int MMG2D_saveVtpMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG2D_saveVtpMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_saveVtpMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveVtpMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -2889,7 +2889,7 @@ LIBMMG2D_EXPORT int MMG2D_saveTetgenMesh(MMG5_pMesh ,const char *);
 ```
 """
 function MMG2D_saveTetgenMesh(arg1, arg2)
-    @ccall libmmg2d.MMG2D_saveTetgenMesh(arg1::MMG5_pMesh, arg2::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveTetgenMesh(arg1::MMG5_pMesh, arg2::Cstring)::Cint
 end
 
 """
@@ -2909,7 +2909,7 @@ LIBMMG2D_EXPORT int MMG2D_saveGenericMesh(MMG5_pMesh mesh,MMG5_pSol sol,const ch
 ```
 """
 function MMG2D_saveGenericMesh(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_saveGenericMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveGenericMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2930,7 +2930,7 @@ LIBMMG2D_EXPORT int MMG2D_saveSol(MMG5_pMesh mesh,MMG5_pSol sol ,const char *fil
 ```
 """
 function MMG2D_saveSol(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_saveSol(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveSol(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -2951,7 +2951,7 @@ LIBMMG2D_EXPORT int MMG2D_saveAllSols(MMG5_pMesh mesh,MMG5_pSol *sol ,const char
 ```
 """
 function MMG2D_saveAllSols(mesh, sol, filename)
-    @ccall libmmg2d.MMG2D_saveAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG2D_saveAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -2963,7 +2963,7 @@ LIBMMG2D_EXPORT int MMG2D_saveVect(MMG5_pMesh mesh,MMG5_pSol sol,const char *fil
 ```
 """
 function MMG2D_saveVect(mesh, sol, filename, lambda)
-    @ccall libmmg2d.MMG2D_saveVect(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring, lambda::Cdouble)::Cint
+    @ccall libmmg.MMG2D_saveVect(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring, lambda::Cdouble)::Cint
 end
 
 """
@@ -2986,7 +2986,7 @@ LIBMMG2D_EXPORT int MMG2D_mmg2dlib(MMG5_pMesh mesh,MMG5_pSol sol);
 """
 function MMG2D_mmg2dlib(mesh, sol)
     preserve_signal_handlers() do
-        @ccall libmmg2d.MMG2D_mmg2dlib(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cint
+        @ccall libmmg.MMG2D_mmg2dlib(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cint
     end
 end
 
@@ -3010,7 +3010,7 @@ LIBMMG2D_EXPORT int MMG2D_mmg2dmesh(MMG5_pMesh mesh,MMG5_pSol sol);
 """
 function MMG2D_mmg2dmesh(mesh, sol)
     preserve_signal_handlers() do
-        @ccall libmmg2d.MMG2D_mmg2dmesh(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cint
+        @ccall libmmg.MMG2D_mmg2dmesh(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cint
     end
 end
 
@@ -3035,7 +3035,7 @@ LIBMMG2D_EXPORT int MMG2D_mmg2dls(MMG5_pMesh mesh,MMG5_pSol sol,MMG5_pSol met);
 """
 function MMG2D_mmg2dls(mesh, sol, met)
     preserve_signal_handlers() do
-        @ccall libmmg2d.MMG2D_mmg2dls(mesh::MMG5_pMesh, sol::MMG5_pSol, met::MMG5_pSol)::Cint
+        @ccall libmmg.MMG2D_mmg2dls(mesh::MMG5_pMesh, sol::MMG5_pSol, met::MMG5_pSol)::Cint
     end
 end
 
@@ -3058,7 +3058,7 @@ LIBMMG2D_EXPORT int MMG2D_mmg2dmov(MMG5_pMesh mesh,MMG5_pSol met,MMG5_pSol disp)
 """
 function MMG2D_mmg2dmov(mesh, met, disp)
     preserve_signal_handlers() do
-        @ccall libmmg2d.MMG2D_mmg2dmov(mesh::MMG5_pMesh, met::MMG5_pSol, disp::MMG5_pSol)::Cint
+        @ccall libmmg.MMG2D_mmg2dmov(mesh::MMG5_pMesh, met::MMG5_pSol, disp::MMG5_pSol)::Cint
     end
 end
 
@@ -3078,7 +3078,7 @@ LIBMMG2D_EXPORT int MMG2D_defaultValues(MMG5_pMesh mesh);
 ```
 """
 function MMG2D_defaultValues(mesh)
-    @ccall libmmg2d.MMG2D_defaultValues(mesh::MMG5_pMesh)::Cint
+    @ccall libmmg.MMG2D_defaultValues(mesh::MMG5_pMesh)::Cint
 end
 
 """
@@ -3102,7 +3102,7 @@ LIBMMG2D_EXPORT int MMG2D_parsar(int argc,char *argv[],MMG5_pMesh mesh,MMG5_pSol
 ```
 """
 function MMG2D_parsar(argc, argv, mesh, met, sol)
-    @ccall libmmg2d.MMG2D_parsar(argc::Cint, argv::Ptr{Cstring}, mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol)::Cint
+    @ccall libmmg.MMG2D_parsar(argc::Cint, argv::Ptr{Cstring}, mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol)::Cint
 end
 
 """
@@ -3124,7 +3124,7 @@ LIBMMG2D_EXPORT int MMG2D_parsop(MMG5_pMesh mesh,MMG5_pSol met);
 ```
 """
 function MMG2D_parsop(mesh, met)
-    @ccall libmmg2d.MMG2D_parsop(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
+    @ccall libmmg.MMG2D_parsop(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
 end
 
 """
@@ -3142,7 +3142,7 @@ LIBMMG2D_EXPORT int MMG2D_usage(char *prog);
 ```
 """
 function MMG2D_usage(prog)
-    @ccall libmmg2d.MMG2D_usage(prog::Cstring)::Cint
+    @ccall libmmg.MMG2D_usage(prog::Cstring)::Cint
 end
 
 """
@@ -3164,7 +3164,7 @@ LIBMMG2D_EXPORT int MMG2D_Set_constantSize(MMG5_pMesh mesh,MMG5_pSol met);
 ```
 """
 function MMG2D_Set_constantSize(mesh, met)
-    @ccall libmmg2d.MMG2D_Set_constantSize(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
+    @ccall libmmg.MMG2D_Set_constantSize(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
 end
 
 """
@@ -3182,7 +3182,7 @@ LIBMMG2D_EXPORT void MMG2D_setfunc(MMG5_pMesh mesh,MMG5_pSol met);
 ```
 """
 function MMG2D_setfunc(mesh, met)
-    @ccall libmmg2d.MMG2D_setfunc(mesh::MMG5_pMesh, met::MMG5_pSol)::Cvoid
+    @ccall libmmg.MMG2D_setfunc(mesh::MMG5_pMesh, met::MMG5_pSol)::Cvoid
 end
 
 """
@@ -3210,7 +3210,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_numberOfNonBdyEdges(MMG5_pMesh mesh, MMG5_int* nb_
 ```
 """
 function MMG2D_Get_numberOfNonBdyEdges(mesh, nb_edges)
-    @ccall libmmg2d.MMG2D_Get_numberOfNonBdyEdges(mesh::MMG5_pMesh, nb_edges::Ptr{Int32})::Cint
+    @ccall libmmg.MMG2D_Get_numberOfNonBdyEdges(mesh::MMG5_pMesh, nb_edges::Ptr{Int32})::Cint
 end
 
 """
@@ -3235,7 +3235,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_nonBdyEdge(MMG5_pMesh mesh, MMG5_int* e0, MMG5_int
 ```
 """
 function MMG2D_Get_nonBdyEdge(mesh, e0, e1, ref, idx)
-    @ccall libmmg2d.MMG2D_Get_nonBdyEdge(mesh::MMG5_pMesh, e0::Ptr{Int32}, e1::Ptr{Int32}, ref::Ptr{Int32}, idx::Int32)::Cint
+    @ccall libmmg.MMG2D_Get_nonBdyEdge(mesh::MMG5_pMesh, e0::Ptr{Int32}, e1::Ptr{Int32}, ref::Ptr{Int32}, idx::Int32)::Cint
 end
 
 """
@@ -3270,7 +3270,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_adjaTri(MMG5_pMesh mesh, MMG5_int kel, MMG5_int li
 ```
 """
 function MMG2D_Get_adjaTri(mesh, kel, listri)
-    @ccall libmmg2d.MMG2D_Get_adjaTri(mesh::MMG5_pMesh, kel::Int32, listri::Ptr{Int32})::Cint
+    @ccall libmmg.MMG2D_Get_adjaTri(mesh::MMG5_pMesh, kel::Int32, listri::Ptr{Int32})::Cint
 end
 
 """
@@ -3293,7 +3293,7 @@ LIBMMG2D_EXPORT MMG5_int MMG2D_Get_adjaVertices(MMG5_pMesh mesh, MMG5_int ip, MM
 ```
 """
 function MMG2D_Get_adjaVertices(mesh, ip, lispoi)
-    @ccall libmmg2d.MMG2D_Get_adjaVertices(mesh::MMG5_pMesh, ip::Int32, lispoi::Ptr{Int32})::Int32
+    @ccall libmmg.MMG2D_Get_adjaVertices(mesh::MMG5_pMesh, ip::Int32, lispoi::Ptr{Int32})::Int32
 end
 
 """
@@ -3317,7 +3317,7 @@ LIBMMG2D_EXPORT MMG5_int MMG2D_Get_adjaVerticesFast(MMG5_pMesh mesh, MMG5_int ip
 ```
 """
 function MMG2D_Get_adjaVerticesFast(mesh, ip, start, lispoi)
-    @ccall libmmg2d.MMG2D_Get_adjaVerticesFast(mesh::MMG5_pMesh, ip::Int32, start::Int32, lispoi::Ptr{Int32})::Int32
+    @ccall libmmg.MMG2D_Get_adjaVerticesFast(mesh::MMG5_pMesh, ip::Int32, start::Int32, lispoi::Ptr{Int32})::Int32
 end
 
 """
@@ -3341,7 +3341,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_triFromEdge(MMG5_pMesh mesh, MMG5_int ked, MMG5_in
 ```
 """
 function MMG2D_Get_triFromEdge(mesh, ked, ktri, ied)
-    @ccall libmmg2d.MMG2D_Get_triFromEdge(mesh::MMG5_pMesh, ked::Int32, ktri::Ptr{Int32}, ied::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_triFromEdge(mesh::MMG5_pMesh, ked::Int32, ktri::Ptr{Int32}, ied::Ptr{Cint})::Cint
 end
 
 """
@@ -3365,7 +3365,7 @@ LIBMMG2D_EXPORT int MMG2D_Get_trisFromEdge(MMG5_pMesh mesh, MMG5_int ked, MMG5_i
 ```
 """
 function MMG2D_Get_trisFromEdge(mesh, ked, ktri, ied)
-    @ccall libmmg2d.MMG2D_Get_trisFromEdge(mesh::MMG5_pMesh, ked::Int32, ktri::Ptr{Int32}, ied::Ptr{Cint})::Cint
+    @ccall libmmg.MMG2D_Get_trisFromEdge(mesh::MMG5_pMesh, ked::Int32, ktri::Ptr{Int32}, ied::Ptr{Cint})::Cint
 end
 
 """
@@ -3392,7 +3392,7 @@ LIBMMG2D_EXPORT int MMG2D_Compute_eigenv(double m[3],double lambda[2],double vp[
 ```
 """
 function MMG2D_Compute_eigenv(m, lambda, vp)
-    @ccall libmmg2d.MMG2D_Compute_eigenv(m::Ptr{Cdouble}, lambda::Ptr{Cdouble}, vp::Ptr{NTuple{2, Cdouble}})::Cint
+    @ccall libmmg.MMG2D_Compute_eigenv(m::Ptr{Cdouble}, lambda::Ptr{Cdouble}, vp::Ptr{NTuple{2, Cdouble}})::Cint
 end
 
 """
@@ -3411,7 +3411,7 @@ LIBMMG2D_EXPORT void MMG2D_Reset_verticestags(MMG5_pMesh mesh);
 ```
 """
 function MMG2D_Reset_verticestags(mesh)
-    @ccall libmmg2d.MMG2D_Reset_verticestags(mesh::MMG5_pMesh)::Cvoid
+    @ccall libmmg.MMG2D_Reset_verticestags(mesh::MMG5_pMesh)::Cvoid
 end
 
 """
@@ -3428,7 +3428,7 @@ LIBMMG2D_EXPORT void MMG2D_Free_triangles(MMG5_pMesh mesh);
 ```
 """
 function MMG2D_Free_triangles(mesh)
-    @ccall libmmg2d.MMG2D_Free_triangles(mesh::MMG5_pMesh)::Cvoid
+    @ccall libmmg.MMG2D_Free_triangles(mesh::MMG5_pMesh)::Cvoid
 end
 
 """
@@ -3445,7 +3445,7 @@ LIBMMG2D_EXPORT void MMG2D_Free_edges(MMG5_pMesh mesh);
 ```
 """
 function MMG2D_Free_edges(mesh)
-    @ccall libmmg2d.MMG2D_Free_edges(mesh::MMG5_pMesh)::Cvoid
+    @ccall libmmg.MMG2D_Free_edges(mesh::MMG5_pMesh)::Cvoid
 end
 
 """
@@ -3463,7 +3463,7 @@ LIBMMG2D_EXPORT void MMG2D_Free_solutions(MMG5_pMesh mesh,MMG5_pSol sol);
 ```
 """
 function MMG2D_Free_solutions(mesh, sol)
-    @ccall libmmg2d.MMG2D_Free_solutions(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
+    @ccall libmmg.MMG2D_Free_solutions(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
 end
 
 """
@@ -3477,7 +3477,7 @@ LIBMMG2D_EXPORT void MMG2D_Set_commonFunc(void);
 ```
 """
 function MMG2D_Set_commonFunc()
-    @ccall libmmg2d.MMG2D_Set_commonFunc()::Cvoid
+    @ccall libmmg.MMG2D_Set_commonFunc()::Cvoid
 end
 
 """
@@ -3500,7 +3500,7 @@ LIBMMG2D_EXPORT int MMG2D_scaleMesh(MMG5_pMesh mesh,MMG5_pSol met,MMG5_pSol ls);
 ```
 """
 function MMG2D_scaleMesh(mesh, met, ls)
-    @ccall libmmg2d.MMG2D_scaleMesh(mesh::MMG5_pMesh, met::MMG5_pSol, ls::MMG5_pSol)::Cint
+    @ccall libmmg.MMG2D_scaleMesh(mesh::MMG5_pMesh, met::MMG5_pSol, ls::MMG5_pSol)::Cint
 end
 
 """
@@ -3608,7 +3608,7 @@ LIBMMG3D_EXPORT void MMG3D_Init_fileNames(MMG5_pMesh mesh, MMG5_pSol sol);
 ```
 """
 function MMG3D_Init_fileNames(mesh, sol)
-    @ccall libmmg3d.MMG3D_Init_fileNames(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
+    @ccall libmmg.MMG3D_Init_fileNames(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
 end
 
 """
@@ -3627,7 +3627,7 @@ LIBMMG3D_EXPORT void MMG3D_Init_parameters(MMG5_pMesh mesh);
 ```
 """
 function MMG3D_Init_parameters(mesh)
-    @ccall libmmg3d.MMG3D_Init_parameters(mesh::MMG5_pMesh)::Cvoid
+    @ccall libmmg.MMG3D_Init_parameters(mesh::MMG5_pMesh)::Cvoid
 end
 
 """
@@ -3647,7 +3647,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_inputMeshName(MMG5_pMesh mesh,const char* meshin);
 ```
 """
 function MMG3D_Set_inputMeshName(mesh, meshin)
-    @ccall libmmg3d.MMG3D_Set_inputMeshName(mesh::MMG5_pMesh, meshin::Cstring)::Cint
+    @ccall libmmg.MMG3D_Set_inputMeshName(mesh::MMG5_pMesh, meshin::Cstring)::Cint
 end
 
 """
@@ -3667,7 +3667,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_outputMeshName(MMG5_pMesh mesh, const char* meshou
 ```
 """
 function MMG3D_Set_outputMeshName(mesh, meshout)
-    @ccall libmmg3d.MMG3D_Set_outputMeshName(mesh::MMG5_pMesh, meshout::Cstring)::Cint
+    @ccall libmmg.MMG3D_Set_outputMeshName(mesh::MMG5_pMesh, meshout::Cstring)::Cint
 end
 
 """
@@ -3688,7 +3688,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_inputSolName(MMG5_pMesh mesh,MMG5_pSol sol, const 
 ```
 """
 function MMG3D_Set_inputSolName(mesh, sol, solin)
-    @ccall libmmg3d.MMG3D_Set_inputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solin::Cstring)::Cint
+    @ccall libmmg.MMG3D_Set_inputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solin::Cstring)::Cint
 end
 
 """
@@ -3709,7 +3709,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_outputSolName(MMG5_pMesh mesh,MMG5_pSol sol, const
 ```
 """
 function MMG3D_Set_outputSolName(mesh, sol, solout)
-    @ccall libmmg3d.MMG3D_Set_outputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solout::Cstring)::Cint
+    @ccall libmmg.MMG3D_Set_outputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solout::Cstring)::Cint
 end
 
 """
@@ -3729,7 +3729,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_inputParamName(MMG5_pMesh mesh, const char* fparam
 ```
 """
 function MMG3D_Set_inputParamName(mesh, fparamin)
-    @ccall libmmg3d.MMG3D_Set_inputParamName(mesh::MMG5_pMesh, fparamin::Cstring)::Cint
+    @ccall libmmg.MMG3D_Set_inputParamName(mesh::MMG5_pMesh, fparamin::Cstring)::Cint
 end
 
 """
@@ -3754,7 +3754,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_solSize(MMG5_pMesh mesh, MMG5_pSol sol, int typEnt
 ```
 """
 function MMG3D_Set_solSize(mesh, sol, typEntity, np, typSol)
-    @ccall libmmg3d.MMG3D_Set_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Cint, np::Int32, typSol::Cint)::Cint
+    @ccall libmmg.MMG3D_Set_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Cint, np::Int32, typSol::Cint)::Cint
 end
 
 """
@@ -3779,7 +3779,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_solsAtVerticesSize(MMG5_pMesh mesh, MMG5_pSol *sol
 ```
 """
 function MMG3D_Set_solsAtVerticesSize(mesh, sol, nsols, nentities, typSol)
-    @ccall libmmg3d.MMG3D_Set_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Cint, nentities::Int32, typSol::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Set_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Cint, nentities::Int32, typSol::Ptr{Cint})::Cint
 end
 
 """
@@ -3806,7 +3806,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_meshSize(MMG5_pMesh mesh,MMG5_int np,MMG5_int ne,M
 ```
 """
 function MMG3D_Set_meshSize(mesh, np, ne, nprism, nt, nquad, na)
-    @ccall libmmg3d.MMG3D_Set_meshSize(mesh::MMG5_pMesh, np::Int32, ne::Int32, nprism::Int32, nt::Int32, nquad::Int32, na::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_meshSize(mesh::MMG5_pMesh, np::Int32, ne::Int32, nprism::Int32, nt::Int32, nquad::Int32, na::Int32)::Cint
 end
 
 """
@@ -3832,7 +3832,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_vertex(MMG5_pMesh mesh, double c0, double c1, doub
 ```
 """
 function MMG3D_Set_vertex(mesh, c0, c1, c2, ref, pos)
-    @ccall libmmg3d.MMG3D_Set_vertex(mesh::MMG5_pMesh, c0::Cdouble, c1::Cdouble, c2::Cdouble, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_vertex(mesh::MMG5_pMesh, c0::Cdouble, c1::Cdouble, c2::Cdouble, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -3880,7 +3880,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_vertices(MMG5_pMesh mesh, double *vertices,MMG5_in
 ```
 """
 function MMG3D_Set_vertices(mesh, vertices, refs)
-    @ccall libmmg3d.MMG3D_Set_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMG3D_Set_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -3907,7 +3907,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_tetrahedron(MMG5_pMesh mesh, MMG5_int v0, MMG5_int
 ```
 """
 function MMG3D_Set_tetrahedron(mesh, v0, v1, v2, v3, ref, pos)
-    @ccall libmmg3d.MMG3D_Set_tetrahedron(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, v3::Int32, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_tetrahedron(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, v3::Int32, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -3943,7 +3943,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_tetrahedra(MMG5_pMesh mesh, MMG5_int *tetra, MMG5_
 ```
 """
 function MMG3D_Set_tetrahedra(mesh, tetra, refs)
-    @ccall libmmg3d.MMG3D_Set_tetrahedra(mesh::MMG5_pMesh, tetra::Ptr{Int32}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMG3D_Set_tetrahedra(mesh::MMG5_pMesh, tetra::Ptr{Int32}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -3972,7 +3972,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_prism(MMG5_pMesh mesh, MMG5_int v0, MMG5_int v1, M
 ```
 """
 function MMG3D_Set_prism(mesh, v0, v1, v2, v3, v4, v5, ref, pos)
-    @ccall libmmg3d.MMG3D_Set_prism(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, v3::Int32, v4::Int32, v5::Int32, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_prism(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, v3::Int32, v4::Int32, v5::Int32, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -4008,7 +4008,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_prisms(MMG5_pMesh mesh, MMG5_int *prisms, MMG5_int
 ```
 """
 function MMG3D_Set_prisms(mesh, prisms, refs)
-    @ccall libmmg3d.MMG3D_Set_prisms(mesh::MMG5_pMesh, prisms::Ptr{Int32}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMG3D_Set_prisms(mesh::MMG5_pMesh, prisms::Ptr{Int32}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -4034,7 +4034,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_triangle(MMG5_pMesh mesh, MMG5_int v0, MMG5_int v1
 ```
 """
 function MMG3D_Set_triangle(mesh, v0, v1, v2, ref, pos)
-    @ccall libmmg3d.MMG3D_Set_triangle(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_triangle(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -4070,7 +4070,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_triangles(MMG5_pMesh mesh, MMG5_int *tria, MMG5_in
 ```
 """
 function MMG3D_Set_triangles(mesh, tria, refs)
-    @ccall libmmg3d.MMG3D_Set_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMG3D_Set_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -4097,7 +4097,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_quadrilateral(MMG5_pMesh mesh, MMG5_int v0, MMG5_i
 ```
 """
 function MMG3D_Set_quadrilateral(mesh, v0, v1, v2, v3, ref, pos)
-    @ccall libmmg3d.MMG3D_Set_quadrilateral(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, v3::Int32, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_quadrilateral(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, v3::Int32, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -4131,7 +4131,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_quadrilaterals(MMG5_pMesh mesh, MMG5_int *quads, M
 ```
 """
 function MMG3D_Set_quadrilaterals(mesh, quads, refs)
-    @ccall libmmg3d.MMG3D_Set_quadrilaterals(mesh::MMG5_pMesh, quads::Ptr{Int32}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMG3D_Set_quadrilaterals(mesh::MMG5_pMesh, quads::Ptr{Int32}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -4156,7 +4156,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_edge(MMG5_pMesh mesh, MMG5_int v0, MMG5_int v1, MM
 ```
 """
 function MMG3D_Set_edge(mesh, v0, v1, ref, pos)
-    @ccall libmmg3d.MMG3D_Set_edge(mesh::MMG5_pMesh, v0::Int32, v1::Int32, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_edge(mesh::MMG5_pMesh, v0::Int32, v1::Int32, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -4178,7 +4178,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_corner(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Set_corner(mesh, k)
-    @ccall libmmg3d.MMG3D_Set_corner(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_corner(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4201,7 +4201,7 @@ LIBMMG3D_EXPORT int MMG3D_Unset_corner(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Unset_corner(mesh, k)
-    @ccall libmmg3d.MMG3D_Unset_corner(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Unset_corner(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4223,7 +4223,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_requiredVertex(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Set_requiredVertex(mesh, k)
-    @ccall libmmg3d.MMG3D_Set_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4245,7 +4245,7 @@ LIBMMG3D_EXPORT int MMG3D_Unset_requiredVertex(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Unset_requiredVertex(mesh, k)
-    @ccall libmmg3d.MMG3D_Unset_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Unset_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4267,7 +4267,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_requiredTetrahedron(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Set_requiredTetrahedron(mesh, k)
-    @ccall libmmg3d.MMG3D_Set_requiredTetrahedron(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_requiredTetrahedron(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4289,7 +4289,7 @@ LIBMMG3D_EXPORT int MMG3D_Unset_requiredTetrahedron(MMG5_pMesh mesh, MMG5_int k)
 ```
 """
 function MMG3D_Unset_requiredTetrahedron(mesh, k)
-    @ccall libmmg3d.MMG3D_Unset_requiredTetrahedron(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Unset_requiredTetrahedron(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4312,7 +4312,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_requiredTetrahedra(MMG5_pMesh mesh, MMG5_int *reqI
 ```
 """
 function MMG3D_Set_requiredTetrahedra(mesh, reqIdx, nreq)
-    @ccall libmmg3d.MMG3D_Set_requiredTetrahedra(mesh::MMG5_pMesh, reqIdx::Ptr{Int32}, nreq::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_requiredTetrahedra(mesh::MMG5_pMesh, reqIdx::Ptr{Int32}, nreq::Int32)::Cint
 end
 
 """
@@ -4335,7 +4335,7 @@ LIBMMG3D_EXPORT int MMG3D_Unset_requiredTetrahedra(MMG5_pMesh mesh, MMG5_int *re
 ```
 """
 function MMG3D_Unset_requiredTetrahedra(mesh, reqIdx, nreq)
-    @ccall libmmg3d.MMG3D_Unset_requiredTetrahedra(mesh::MMG5_pMesh, reqIdx::Ptr{Int32}, nreq::Int32)::Cint
+    @ccall libmmg.MMG3D_Unset_requiredTetrahedra(mesh::MMG5_pMesh, reqIdx::Ptr{Int32}, nreq::Int32)::Cint
 end
 
 """
@@ -4357,7 +4357,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_requiredTriangle(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Set_requiredTriangle(mesh, k)
-    @ccall libmmg3d.MMG3D_Set_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4379,7 +4379,7 @@ LIBMMG3D_EXPORT int MMG3D_Unset_requiredTriangle(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Unset_requiredTriangle(mesh, k)
-    @ccall libmmg3d.MMG3D_Unset_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Unset_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4400,7 +4400,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_requiredTriangles(MMG5_pMesh mesh, MMG5_int *reqId
 ```
 """
 function MMG3D_Set_requiredTriangles(mesh, reqIdx, nreq)
-    @ccall libmmg3d.MMG3D_Set_requiredTriangles(mesh::MMG5_pMesh, reqIdx::Ptr{Int32}, nreq::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_requiredTriangles(mesh::MMG5_pMesh, reqIdx::Ptr{Int32}, nreq::Int32)::Cint
 end
 
 """
@@ -4421,7 +4421,7 @@ LIBMMG3D_EXPORT int MMG3D_Unset_requiredTriangles(MMG5_pMesh mesh, MMG5_int *req
 ```
 """
 function MMG3D_Unset_requiredTriangles(mesh, reqIdx, nreq)
-    @ccall libmmg3d.MMG3D_Unset_requiredTriangles(mesh::MMG5_pMesh, reqIdx::Ptr{Int32}, nreq::Int32)::Cint
+    @ccall libmmg.MMG3D_Unset_requiredTriangles(mesh::MMG5_pMesh, reqIdx::Ptr{Int32}, nreq::Int32)::Cint
 end
 
 """
@@ -4443,7 +4443,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_parallelTriangle(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Set_parallelTriangle(mesh, k)
-    @ccall libmmg3d.MMG3D_Set_parallelTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_parallelTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4465,7 +4465,7 @@ LIBMMG3D_EXPORT int MMG3D_Unset_parallelTriangle(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Unset_parallelTriangle(mesh, k)
-    @ccall libmmg3d.MMG3D_Unset_parallelTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Unset_parallelTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4488,7 +4488,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_parallelTriangles(MMG5_pMesh mesh, MMG5_int *parId
 ```
 """
 function MMG3D_Set_parallelTriangles(mesh, parIdx, npar)
-    @ccall libmmg3d.MMG3D_Set_parallelTriangles(mesh::MMG5_pMesh, parIdx::Ptr{Int32}, npar::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_parallelTriangles(mesh::MMG5_pMesh, parIdx::Ptr{Int32}, npar::Int32)::Cint
 end
 
 """
@@ -4511,7 +4511,7 @@ LIBMMG3D_EXPORT int MMG3D_Unset_parallelTriangles(MMG5_pMesh mesh, MMG5_int *par
 ```
 """
 function MMG3D_Unset_parallelTriangles(mesh, parIdx, npar)
-    @ccall libmmg3d.MMG3D_Unset_parallelTriangles(mesh::MMG5_pMesh, parIdx::Ptr{Int32}, npar::Int32)::Cint
+    @ccall libmmg.MMG3D_Unset_parallelTriangles(mesh::MMG5_pMesh, parIdx::Ptr{Int32}, npar::Int32)::Cint
 end
 
 """
@@ -4533,7 +4533,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_ridge(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Set_ridge(mesh, k)
-    @ccall libmmg3d.MMG3D_Set_ridge(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_ridge(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4555,7 +4555,7 @@ LIBMMG3D_EXPORT int MMG3D_Unset_ridge(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Unset_ridge(mesh, k)
-    @ccall libmmg3d.MMG3D_Unset_ridge(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Unset_ridge(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4577,7 +4577,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_requiredEdge(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Set_requiredEdge(mesh, k)
-    @ccall libmmg3d.MMG3D_Set_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4599,7 +4599,7 @@ LIBMMG3D_EXPORT int MMG3D_Unset_requiredEdge(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMG3D_Unset_requiredEdge(mesh, k)
-    @ccall libmmg3d.MMG3D_Unset_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMG3D_Unset_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -4624,7 +4624,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_normalAtVertex(MMG5_pMesh mesh, MMG5_int k, double
 ```
 """
 function MMG3D_Set_normalAtVertex(mesh, k, n0, n1, n2)
-    @ccall libmmg3d.MMG3D_Set_normalAtVertex(mesh::MMG5_pMesh, k::Int32, n0::Cdouble, n1::Cdouble, n2::Cdouble)::Cint
+    @ccall libmmg.MMG3D_Set_normalAtVertex(mesh::MMG5_pMesh, k::Int32, n0::Cdouble, n1::Cdouble, n2::Cdouble)::Cint
 end
 
 """
@@ -4647,7 +4647,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_scalarSol(MMG5_pSol met, double s,MMG5_int pos);
 ```
 """
 function MMG3D_Set_scalarSol(met, s, pos)
-    @ccall libmmg3d.MMG3D_Set_scalarSol(met::MMG5_pSol, s::Cdouble, pos::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_scalarSol(met::MMG5_pSol, s::Cdouble, pos::Int32)::Cint
 end
 
 """
@@ -4669,7 +4669,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_scalarSols(MMG5_pSol met, double *s);
 ```
 """
 function MMG3D_Set_scalarSols(met, s)
-    @ccall libmmg3d.MMG3D_Set_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Set_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -4700,7 +4700,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_vectorSol(MMG5_pSol met, double vx,double vy, doub
 ```
 """
 function MMG3D_Set_vectorSol(met, vx, vy, vz, pos)
-    @ccall libmmg3d.MMG3D_Set_vectorSol(met::MMG5_pSol, vx::Cdouble, vy::Cdouble, vz::Cdouble, pos::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_vectorSol(met::MMG5_pSol, vx::Cdouble, vy::Cdouble, vz::Cdouble, pos::Int32)::Cint
 end
 
 """
@@ -4722,7 +4722,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_vectorSols(MMG5_pSol met, double *sols);
 ```
 """
 function MMG3D_Set_vectorSols(met, sols)
-    @ccall libmmg3d.MMG3D_Set_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Set_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -4750,7 +4750,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_tensorSol(MMG5_pSol met, double m11,double m12, do
 ```
 """
 function MMG3D_Set_tensorSol(met, m11, m12, m13, m22, m23, m33, pos)
-    @ccall libmmg3d.MMG3D_Set_tensorSol(met::MMG5_pSol, m11::Cdouble, m12::Cdouble, m13::Cdouble, m22::Cdouble, m23::Cdouble, m33::Cdouble, pos::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_tensorSol(met::MMG5_pSol, m11::Cdouble, m12::Cdouble, m13::Cdouble, m22::Cdouble, m23::Cdouble, m33::Cdouble, pos::Int32)::Cint
 end
 
 """
@@ -4772,7 +4772,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_tensorSols(MMG5_pSol met, double *sols);
 ```
 """
 function MMG3D_Set_tensorSols(met, sols)
-    @ccall libmmg3d.MMG3D_Set_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Set_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -4796,7 +4796,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_ithSol_inSolsAtVertices(MMG5_pSol sol,int i, doubl
 ```
 """
 function MMG3D_Set_ithSol_inSolsAtVertices(sol, i, s, pos)
-    @ccall libmmg3d.MMG3D_Set_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
 end
 
 """
@@ -4819,7 +4819,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_ithSols_inSolsAtVertices(MMG5_pSol sol,int i, doub
 ```
 """
 function MMG3D_Set_ithSols_inSolsAtVertices(sol, i, s)
-    @ccall libmmg3d.MMG3D_Set_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Set_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -4838,7 +4838,7 @@ LIBMMG3D_EXPORT void MMG3D_Set_handGivenMesh(MMG5_pMesh mesh);
 ```
 """
 function MMG3D_Set_handGivenMesh(mesh)
-    @ccall libmmg3d.MMG3D_Set_handGivenMesh(mesh::MMG5_pMesh)::Cvoid
+    @ccall libmmg.MMG3D_Set_handGivenMesh(mesh::MMG5_pMesh)::Cvoid
 end
 
 """
@@ -4860,7 +4860,7 @@ LIBMMG3D_EXPORT int MMG3D_Chk_meshData(MMG5_pMesh mesh, MMG5_pSol met);
 ```
 """
 function MMG3D_Chk_meshData(mesh, met)
-    @ccall libmmg3d.MMG3D_Chk_meshData(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
+    @ccall libmmg.MMG3D_Chk_meshData(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
 end
 
 """
@@ -4884,7 +4884,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_iparameter(MMG5_pMesh mesh,MMG5_pSol sol, int ipar
 ```
 """
 function MMG3D_Set_iparameter(mesh, sol, iparam, val)
-    @ccall libmmg3d.MMG3D_Set_iparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, iparam::Cint, val::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_iparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, iparam::Cint, val::Int32)::Cint
 end
 
 """
@@ -4908,7 +4908,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_dparameter(MMG5_pMesh mesh,MMG5_pSol sol, int dpar
 ```
 """
 function MMG3D_Set_dparameter(mesh, sol, dparam, val)
-    @ccall libmmg3d.MMG3D_Set_dparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, dparam::Cint, val::Cdouble)::Cint
+    @ccall libmmg.MMG3D_Set_dparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, dparam::Cint, val::Cdouble)::Cint
 end
 
 """
@@ -4935,7 +4935,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_localParameter(MMG5_pMesh mesh, MMG5_pSol sol, int
 ```
 """
 function MMG3D_Set_localParameter(mesh, sol, typ, ref, hmin, hmax, hausd)
-    @ccall libmmg3d.MMG3D_Set_localParameter(mesh::MMG5_pMesh, sol::MMG5_pSol, typ::Cint, ref::Int32, hmin::Cdouble, hmax::Cdouble, hausd::Cdouble)::Cint
+    @ccall libmmg.MMG3D_Set_localParameter(mesh::MMG5_pMesh, sol::MMG5_pSol, typ::Cint, ref::Int32, hmin::Cdouble, hmax::Cdouble, hausd::Cdouble)::Cint
 end
 
 """
@@ -4961,7 +4961,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_multiMat(MMG5_pMesh mesh, MMG5_pSol sol,MMG5_int r
 ```
 """
 function MMG3D_Set_multiMat(mesh, sol, ref, split, rmin, rplus)
-    @ccall libmmg3d.MMG3D_Set_multiMat(mesh::MMG5_pMesh, sol::MMG5_pSol, ref::Int32, split::Cint, rmin::Int32, rplus::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_multiMat(mesh::MMG5_pMesh, sol::MMG5_pSol, ref::Int32, split::Cint, rmin::Int32, rplus::Int32)::Cint
 end
 
 """
@@ -4984,7 +4984,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_lsBaseReference(MMG5_pMesh mesh, MMG5_pSol sol,MMG
 ```
 """
 function MMG3D_Set_lsBaseReference(mesh, sol, br)
-    @ccall libmmg3d.MMG3D_Set_lsBaseReference(mesh::MMG5_pMesh, sol::MMG5_pSol, br::Int32)::Cint
+    @ccall libmmg.MMG3D_Set_lsBaseReference(mesh::MMG5_pMesh, sol::MMG5_pSol, br::Int32)::Cint
 end
 
 """
@@ -5011,7 +5011,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_meshSize(MMG5_pMesh mesh, MMG5_int* np, MMG5_int* 
 ```
 """
 function MMG3D_Get_meshSize(mesh, np, ne, nprism, nt, nquad, na)
-    @ccall libmmg3d.MMG3D_Get_meshSize(mesh::MMG5_pMesh, np::Ptr{Int32}, ne::Ptr{Int32}, nprism::Ptr{Int32}, nt::Ptr{Int32}, nquad::Ptr{Int32}, na::Ptr{Int32})::Cint
+    @ccall libmmg.MMG3D_Get_meshSize(mesh::MMG5_pMesh, np::Ptr{Int32}, ne::Ptr{Int32}, nprism::Ptr{Int32}, nt::Ptr{Int32}, nquad::Ptr{Int32}, na::Ptr{Int32})::Cint
 end
 
 """
@@ -5034,7 +5034,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_solSize(MMG5_pMesh mesh, MMG5_pSol sol, int* typEn
 ```
 """
 function MMG3D_Get_solSize(mesh, sol, typEntity, np, typSol)
-    @ccall libmmg3d.MMG3D_Get_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Ptr{Cint}, np::Ptr{Int32}, typSol::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Ptr{Cint}, np::Ptr{Int32}, typSol::Ptr{Cint})::Cint
 end
 
 """
@@ -5057,7 +5057,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_solsAtVerticesSize(MMG5_pMesh mesh, MMG5_pSol* sol
 ```
 """
 function MMG3D_Get_solsAtVerticesSize(mesh, sol, nsols, nentities, typSol)
-    @ccall libmmg3d.MMG3D_Get_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Ptr{Cint}, nentities::Ptr{Int32}, typSol::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Ptr{Cint}, nentities::Ptr{Int32}, typSol::Ptr{Cint})::Cint
 end
 
 """
@@ -5084,7 +5084,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_vertex(MMG5_pMesh mesh, double* c0, double* c1, do
 ```
 """
 function MMG3D_Get_vertex(mesh, c0, c1, c2, ref, isCorner, isRequired)
-    @ccall libmmg3d.MMG3D_Get_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, c2::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, c2::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5112,7 +5112,7 @@ LIBMMG3D_EXPORT int MMG3D_GetByIdx_vertex(MMG5_pMesh mesh, double* c0, double* c
 ```
 """
 function MMG3D_GetByIdx_vertex(mesh, c0, c1, c2, ref, isCorner, isRequired, idx)
-    @ccall libmmg3d.MMG3D_GetByIdx_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, c2::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint}, idx::Int32)::Cint
+    @ccall libmmg.MMG3D_GetByIdx_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, c2::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint}, idx::Int32)::Cint
 end
 
 """
@@ -5160,7 +5160,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_vertices(MMG5_pMesh mesh, double* vertices, MMG5_i
 ```
 """
 function MMG3D_Get_vertices(mesh, vertices, refs, areCorners, areRequired)
-    @ccall libmmg3d.MMG3D_Get_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32}, areCorners::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32}, areCorners::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5187,7 +5187,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_tetrahedron(MMG5_pMesh mesh, MMG5_int* v0, MMG5_in
 ```
 """
 function MMG3D_Get_tetrahedron(mesh, v0, v1, v2, v3, ref, isRequired)
-    @ccall libmmg3d.MMG3D_Get_tetrahedron(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, v3::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_tetrahedron(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, v3::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5228,7 +5228,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_tetrahedra(MMG5_pMesh mesh, MMG5_int* tetra,MMG5_i
 ```
 """
 function MMG3D_Get_tetrahedra(mesh, tetra, refs, areRequired)
-    @ccall libmmg3d.MMG3D_Get_tetrahedra(mesh::MMG5_pMesh, tetra::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_tetrahedra(mesh::MMG5_pMesh, tetra::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5257,7 +5257,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_prism(MMG5_pMesh mesh, MMG5_int* v0, MMG5_int* v1,
 ```
 """
 function MMG3D_Get_prism(mesh, v0, v1, v2, v3, v4, v5, ref, isRequired)
-    @ccall libmmg3d.MMG3D_Get_prism(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, v3::Ptr{Int32}, v4::Ptr{Int32}, v5::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_prism(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, v3::Ptr{Int32}, v4::Ptr{Int32}, v5::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5298,7 +5298,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_prisms(MMG5_pMesh mesh, MMG5_int* prisms,MMG5_int*
 ```
 """
 function MMG3D_Get_prisms(mesh, prisms, refs, areRequired)
-    @ccall libmmg3d.MMG3D_Get_prisms(mesh::MMG5_pMesh, prisms::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_prisms(mesh::MMG5_pMesh, prisms::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5324,7 +5324,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_triangle(MMG5_pMesh mesh, MMG5_int* v0, MMG5_int* 
 ```
 """
 function MMG3D_Get_triangle(mesh, v0, v1, v2, ref, isRequired)
-    @ccall libmmg3d.MMG3D_Get_triangle(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_triangle(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5365,7 +5365,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_triangles(MMG5_pMesh mesh, MMG5_int* tria, MMG5_in
 ```
 """
 function MMG3D_Get_triangles(mesh, tria, refs, areRequired)
-    @ccall libmmg3d.MMG3D_Get_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5392,7 +5392,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_quadrilateral(MMG5_pMesh mesh, MMG5_int* v0, MMG5_
 ```
 """
 function MMG3D_Get_quadrilateral(mesh, v0, v1, v2, v3, ref, isRequired)
-    @ccall libmmg3d.MMG3D_Get_quadrilateral(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, v3::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_quadrilateral(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, v3::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5433,7 +5433,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_quadrilaterals(MMG5_pMesh mesh, MMG5_int* quads, M
 ```
 """
 function MMG3D_Get_quadrilaterals(mesh, quads, refs, areRequired)
-    @ccall libmmg3d.MMG3D_Get_quadrilaterals(mesh::MMG5_pMesh, quads::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_quadrilaterals(mesh::MMG5_pMesh, quads::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5459,7 +5459,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_edge(MMG5_pMesh mesh, MMG5_int* e0, MMG5_int* e1, 
 ```
 """
 function MMG3D_Get_edge(mesh, e0, e1, ref, isRidge, isRequired)
-    @ccall libmmg3d.MMG3D_Get_edge(mesh::MMG5_pMesh, e0::Ptr{Int32}, e1::Ptr{Int32}, ref::Ptr{Int32}, isRidge::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_edge(mesh::MMG5_pMesh, e0::Ptr{Int32}, e1::Ptr{Int32}, ref::Ptr{Int32}, isRidge::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5492,7 +5492,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_edges(MMG5_pMesh mesh, MMG5_int *edges, MMG5_int* 
 ```
 """
 function MMG3D_Set_edges(mesh, edges, refs)
-    @ccall libmmg3d.MMG3D_Set_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMG3D_Set_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -5527,7 +5527,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_edges(MMG5_pMesh mesh,MMG5_int *edges,MMG5_int* re
 ```
 """
 function MMG3D_Get_edges(mesh, edges, refs, areRidges, areRequired)
-    @ccall libmmg3d.MMG3D_Get_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32}, areRidges::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32}, areRidges::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -5552,7 +5552,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_normalAtVertex(MMG5_pMesh mesh, MMG5_int k, double
 ```
 """
 function MMG3D_Get_normalAtVertex(mesh, k, n0, n1, n2)
-    @ccall libmmg3d.MMG3D_Get_normalAtVertex(mesh::MMG5_pMesh, k::Int32, n0::Ptr{Cdouble}, n1::Ptr{Cdouble}, n2::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Get_normalAtVertex(mesh::MMG5_pMesh, k::Int32, n0::Ptr{Cdouble}, n1::Ptr{Cdouble}, n2::Ptr{Cdouble})::Cint
 end
 
 """
@@ -5575,7 +5575,7 @@ LIBMMG3D_EXPORT double MMG3D_Get_tetrahedronQuality(MMG5_pMesh mesh, MMG5_pSol m
 ```
 """
 function MMG3D_Get_tetrahedronQuality(mesh, met, k)
-    @ccall libmmg3d.MMG3D_Get_tetrahedronQuality(mesh::MMG5_pMesh, met::MMG5_pSol, k::Int32)::Cdouble
+    @ccall libmmg.MMG3D_Get_tetrahedronQuality(mesh::MMG5_pMesh, met::MMG5_pSol, k::Int32)::Cdouble
 end
 
 """
@@ -5597,7 +5597,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_scalarSol(MMG5_pSol met, double* s);
 ```
 """
 function MMG3D_Get_scalarSol(met, s)
-    @ccall libmmg3d.MMG3D_Get_scalarSol(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Get_scalarSol(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -5617,7 +5617,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_scalarSols(MMG5_pSol met, double* s);
 ```
 """
 function MMG3D_Get_scalarSols(met, s)
-    @ccall libmmg3d.MMG3D_Get_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Get_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -5647,7 +5647,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_vectorSol(MMG5_pSol met, double* vx, double* vy, d
 ```
 """
 function MMG3D_Get_vectorSol(met, vx, vy, vz)
-    @ccall libmmg3d.MMG3D_Get_vectorSol(met::MMG5_pSol, vx::Ptr{Cdouble}, vy::Ptr{Cdouble}, vz::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Get_vectorSol(met::MMG5_pSol, vx::Ptr{Cdouble}, vy::Ptr{Cdouble}, vz::Ptr{Cdouble})::Cint
 end
 
 """
@@ -5669,7 +5669,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_vectorSols(MMG5_pSol met, double* sols);
 ```
 """
 function MMG3D_Get_vectorSols(met, sols)
-    @ccall libmmg3d.MMG3D_Get_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Get_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -5702,7 +5702,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_tensorSol(MMG5_pSol met, double *m11,double *m12, 
 ```
 """
 function MMG3D_Get_tensorSol(met, m11, m12, m13, m22, m23, m33)
-    @ccall libmmg3d.MMG3D_Get_tensorSol(met::MMG5_pSol, m11::Ptr{Cdouble}, m12::Ptr{Cdouble}, m13::Ptr{Cdouble}, m22::Ptr{Cdouble}, m23::Ptr{Cdouble}, m33::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Get_tensorSol(met::MMG5_pSol, m11::Ptr{Cdouble}, m12::Ptr{Cdouble}, m13::Ptr{Cdouble}, m22::Ptr{Cdouble}, m23::Ptr{Cdouble}, m33::Ptr{Cdouble})::Cint
 end
 
 """
@@ -5722,7 +5722,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_tensorSols(MMG5_pSol met, double *sols);
 ```
 """
 function MMG3D_Get_tensorSols(met, sols)
-    @ccall libmmg3d.MMG3D_Get_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Get_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -5746,7 +5746,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_ithSol_inSolsAtVertices(MMG5_pSol sol,int i, doubl
 ```
 """
 function MMG3D_Get_ithSol_inSolsAtVertices(sol, i, s, pos)
-    @ccall libmmg3d.MMG3D_Get_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
+    @ccall libmmg.MMG3D_Get_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
 end
 
 """
@@ -5769,7 +5769,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_ithSols_inSolsAtVertices(MMG5_pSol sol,int i, doub
 ```
 """
 function MMG3D_Get_ithSols_inSolsAtVertices(sol, i, s)
-    @ccall libmmg3d.MMG3D_Get_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMG3D_Get_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -5791,7 +5791,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_iparameter(MMG5_pMesh mesh, MMG5_int iparam);
 ```
 """
 function MMG3D_Get_iparameter(mesh, iparam)
-    @ccall libmmg3d.MMG3D_Get_iparameter(mesh::MMG5_pMesh, iparam::Int32)::Cint
+    @ccall libmmg.MMG3D_Get_iparameter(mesh::MMG5_pMesh, iparam::Int32)::Cint
 end
 
 """
@@ -5817,7 +5817,7 @@ LIBMMG3D_EXPORT int MMG3D_Add_tetrahedron(MMG5_pMesh mesh, MMG5_int v0, MMG5_int
 ```
 """
 function MMG3D_Add_tetrahedron(mesh, v0, v1, v2, v3, ref)
-    @ccall libmmg3d.MMG3D_Add_tetrahedron(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, v3::Int32, ref::Int32)::Cint
+    @ccall libmmg.MMG3D_Add_tetrahedron(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, v3::Int32, ref::Int32)::Cint
 end
 
 """
@@ -5842,7 +5842,7 @@ LIBMMG3D_EXPORT MMG5_int MMG3D_Add_vertex(MMG5_pMesh mesh, double c0, double c1,
 ```
 """
 function MMG3D_Add_vertex(mesh, c0, c1, c2, ref)
-    @ccall libmmg3d.MMG3D_Add_vertex(mesh::MMG5_pMesh, c0::Cdouble, c1::Cdouble, c2::Cdouble, ref::Int32)::Int32
+    @ccall libmmg.MMG3D_Add_vertex(mesh::MMG5_pMesh, c0::Cdouble, c1::Cdouble, c2::Cdouble, ref::Int32)::Int32
 end
 
 """
@@ -5864,7 +5864,7 @@ LIBMMG3D_EXPORT int MMG3D_loadMesh(MMG5_pMesh mesh,const char *filename);
 ```
 """
 function MMG3D_loadMesh(mesh, filename)
-    @ccall libmmg3d.MMG3D_loadMesh(mesh::MMG5_pMesh, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_loadMesh(mesh::MMG5_pMesh, filename::Cstring)::Cint
 end
 
 """
@@ -5887,7 +5887,7 @@ LIBMMG3D_EXPORT int MMG3D_loadMshMesh(MMG5_pMesh mesh,MMG5_pSol sol,const char *
 ```
 """
 function MMG3D_loadMshMesh(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_loadMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_loadMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -5911,7 +5911,7 @@ LIBMMG3D_EXPORT int MMG3D_loadVtuMesh(MMG5_pMesh mesh,MMG5_pSol met,MMG5_pSol so
 ```
 """
 function MMG3D_loadVtuMesh(mesh, met, sol, filename)
-    @ccall libmmg3d.MMG3D_loadVtuMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_loadVtuMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -5934,7 +5934,7 @@ LIBMMG3D_EXPORT int MMG3D_loadVtuMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG3D_loadVtuMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_loadVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_loadVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -5958,7 +5958,7 @@ LIBMMG3D_EXPORT int MMG3D_loadVtkMesh(MMG5_pMesh mesh,MMG5_pSol met,MMG5_pSol so
 ```
 """
 function MMG3D_loadVtkMesh(mesh, met, sol, filename)
-    @ccall libmmg3d.MMG3D_loadVtkMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_loadVtkMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -5981,7 +5981,7 @@ LIBMMG3D_EXPORT int MMG3D_loadVtkMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG3D_loadVtkMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_loadVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_loadVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -6004,7 +6004,7 @@ LIBMMG3D_EXPORT int MMG3D_loadMshMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG3D_loadMshMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_loadMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_loadMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -6026,7 +6026,7 @@ LIBMMG3D_EXPORT int MMG3D_loadGenericMesh(MMG5_pMesh mesh,MMG5_pSol met,MMG5_pSo
 ```
 """
 function MMG3D_loadGenericMesh(mesh, met, sol, filename)
-    @ccall libmmg3d.MMG3D_loadGenericMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_loadGenericMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -6046,7 +6046,7 @@ LIBMMG3D_EXPORT int MMG3D_saveMesh(MMG5_pMesh mesh, const char *filename);
 ```
 """
 function MMG3D_saveMesh(mesh, filename)
-    @ccall libmmg3d.MMG3D_saveMesh(mesh::MMG5_pMesh, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_saveMesh(mesh::MMG5_pMesh, filename::Cstring)::Cint
 end
 
 """
@@ -6069,7 +6069,7 @@ LIBMMG3D_EXPORT int MMG3D_saveMshMesh(MMG5_pMesh mesh,MMG5_pSol sol,const char *
 ```
 """
 function MMG3D_saveMshMesh(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_saveMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_saveMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -6092,7 +6092,7 @@ LIBMMG3D_EXPORT int MMG3D_saveMshMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG3D_saveMshMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_saveMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_saveMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -6115,7 +6115,7 @@ LIBMMG3D_EXPORT int MMG3D_saveVtkMesh(MMG5_pMesh mesh,MMG5_pSol sol,const char *
 ```
 """
 function MMG3D_saveVtkMesh(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_saveVtkMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_saveVtkMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -6138,7 +6138,7 @@ LIBMMG3D_EXPORT int MMG3D_saveVtkMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG3D_saveVtkMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_saveVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_saveVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -6161,7 +6161,7 @@ LIBMMG3D_EXPORT int MMG3D_saveVtuMesh(MMG5_pMesh mesh,MMG5_pSol sol,const char *
 ```
 """
 function MMG3D_saveVtuMesh(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_saveVtuMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_saveVtuMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -6184,7 +6184,7 @@ LIBMMG3D_EXPORT int MMG3D_saveVtuMesh_and_allData(MMG5_pMesh mesh,MMG5_pSol *sol
 ```
 """
 function MMG3D_saveVtuMesh_and_allData(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_saveVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_saveVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -6206,7 +6206,7 @@ LIBMMG3D_EXPORT int MMG3D_saveTetgenMesh(MMG5_pMesh ,const char *);
 ```
 """
 function MMG3D_saveTetgenMesh(arg1, arg2)
-    @ccall libmmg3d.MMG3D_saveTetgenMesh(arg1::MMG5_pMesh, arg2::Cstring)::Cint
+    @ccall libmmg.MMG3D_saveTetgenMesh(arg1::MMG5_pMesh, arg2::Cstring)::Cint
 end
 
 """
@@ -6226,7 +6226,7 @@ LIBMMG3D_EXPORT int MMG3D_saveGenericMesh(MMG5_pMesh mesh,MMG5_pSol sol,const ch
 ```
 """
 function MMG3D_saveGenericMesh(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_saveGenericMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_saveGenericMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -6249,7 +6249,7 @@ LIBMMG3D_EXPORT int MMG3D_loadSol(MMG5_pMesh mesh,MMG5_pSol met, const char *fil
 ```
 """
 function MMG3D_loadSol(mesh, met, filename)
-    @ccall libmmg3d.MMG3D_loadSol(mesh::MMG5_pMesh, met::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_loadSol(mesh::MMG5_pMesh, met::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -6270,7 +6270,7 @@ LIBMMG3D_EXPORT int MMG3D_loadAllSols(MMG5_pMesh mesh,MMG5_pSol *sol, const char
 ```
 """
 function MMG3D_loadAllSols(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_loadAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_loadAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -6291,7 +6291,7 @@ LIBMMG3D_EXPORT int MMG3D_saveSol(MMG5_pMesh mesh,MMG5_pSol met, const char *fil
 ```
 """
 function MMG3D_saveSol(mesh, met, filename)
-    @ccall libmmg3d.MMG3D_saveSol(mesh::MMG5_pMesh, met::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_saveSol(mesh::MMG5_pMesh, met::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -6312,7 +6312,7 @@ LIBMMG3D_EXPORT int MMG3D_saveAllSols(MMG5_pMesh mesh,MMG5_pSol *sol ,const char
 ```
 """
 function MMG3D_saveAllSols(mesh, sol, filename)
-    @ccall libmmg3d.MMG3D_saveAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMG3D_saveAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -6332,7 +6332,7 @@ LIBMMG3D_EXPORT int MMG3D_Free_allSols(MMG5_pMesh mesh,MMG5_pSol *sol);
 ```
 """
 function MMG3D_Free_allSols(mesh, sol)
-    @ccall libmmg3d.MMG3D_Free_allSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol})::Cint
+    @ccall libmmg.MMG3D_Free_allSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol})::Cint
 end
 
 """
@@ -6353,7 +6353,7 @@ LIBMMG3D_EXPORT int MMG3D_mmg3dlib(MMG5_pMesh mesh, MMG5_pSol met );
 """
 function MMG3D_mmg3dlib(mesh, met)
     preserve_signal_handlers() do
-        @ccall libmmg3d.MMG3D_mmg3dlib(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
+        @ccall libmmg.MMG3D_mmg3dlib(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
     end
 end
 
@@ -6378,7 +6378,7 @@ LIBMMG3D_EXPORT int MMG3D_mmg3dls(MMG5_pMesh mesh, MMG5_pSol sol, MMG5_pSol met 
 """
 function MMG3D_mmg3dls(mesh, sol, met)
     preserve_signal_handlers() do
-        @ccall libmmg3d.MMG3D_mmg3dls(mesh::MMG5_pMesh, sol::MMG5_pSol, met::MMG5_pSol)::Cint
+        @ccall libmmg.MMG3D_mmg3dls(mesh::MMG5_pMesh, sol::MMG5_pSol, met::MMG5_pSol)::Cint
     end
 end
 
@@ -6401,7 +6401,7 @@ LIBMMG3D_EXPORT int MMG3D_mmg3dmov(MMG5_pMesh mesh, MMG5_pSol met, MMG5_pSol dis
 """
 function MMG3D_mmg3dmov(mesh, met, disp)
     preserve_signal_handlers() do
-        @ccall libmmg3d.MMG3D_mmg3dmov(mesh::MMG5_pMesh, met::MMG5_pSol, disp::MMG5_pSol)::Cint
+        @ccall libmmg.MMG3D_mmg3dmov(mesh::MMG5_pMesh, met::MMG5_pSol, disp::MMG5_pSol)::Cint
     end
 end
 
@@ -6423,7 +6423,7 @@ LIBMMG3D_EXPORT int MMG3D_defaultValues(MMG5_pMesh mesh);
 ```
 """
 function MMG3D_defaultValues(mesh)
-    @ccall libmmg3d.MMG3D_defaultValues(mesh::MMG5_pMesh)::Cint
+    @ccall libmmg.MMG3D_defaultValues(mesh::MMG5_pMesh)::Cint
 end
 
 """
@@ -6447,7 +6447,7 @@ LIBMMG3D_EXPORT int MMG3D_parsar(int argc,char *argv[],MMG5_pMesh mesh,MMG5_pSol
 ```
 """
 function MMG3D_parsar(argc, argv, mesh, met, sol)
-    @ccall libmmg3d.MMG3D_parsar(argc::Cint, argv::Ptr{Cstring}, mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol)::Cint
+    @ccall libmmg.MMG3D_parsar(argc::Cint, argv::Ptr{Cstring}, mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol)::Cint
 end
 
 """
@@ -6469,7 +6469,7 @@ LIBMMG3D_EXPORT int MMG3D_parsop(MMG5_pMesh mesh,MMG5_pSol met);
 ```
 """
 function MMG3D_parsop(mesh, met)
-    @ccall libmmg3d.MMG3D_parsop(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
+    @ccall libmmg.MMG3D_parsop(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
 end
 
 """
@@ -6487,7 +6487,7 @@ LIBMMG3D_EXPORT int MMG3D_usage(char *prog);
 ```
 """
 function MMG3D_usage(prog)
-    @ccall libmmg3d.MMG3D_usage(prog::Cstring)::Cint
+    @ccall libmmg.MMG3D_usage(prog::Cstring)::Cint
 end
 
 """
@@ -6507,7 +6507,7 @@ LIBMMG3D_EXPORT int MMG3D_stockOptions(MMG5_pMesh mesh, MMG5_Info *info);
 ```
 """
 function MMG3D_stockOptions(mesh, info)
-    @ccall libmmg3d.MMG3D_stockOptions(mesh::MMG5_pMesh, info::Ptr{MMG5_Info})::Cint
+    @ccall libmmg.MMG3D_stockOptions(mesh::MMG5_pMesh, info::Ptr{MMG5_Info})::Cint
 end
 
 """
@@ -6525,7 +6525,7 @@ LIBMMG3D_EXPORT void MMG3D_destockOptions(MMG5_pMesh mesh, MMG5_Info *info);
 ```
 """
 function MMG3D_destockOptions(mesh, info)
-    @ccall libmmg3d.MMG3D_destockOptions(mesh::MMG5_pMesh, info::Ptr{MMG5_Info})::Cvoid
+    @ccall libmmg.MMG3D_destockOptions(mesh::MMG5_pMesh, info::Ptr{MMG5_Info})::Cvoid
 end
 
 """
@@ -6552,7 +6552,7 @@ LIBMMG3D_EXPORT int MMG3D_mmg3dcheck(MMG5_pMesh mesh,MMG5_pSol met,MMG5_pSol sol
 """
 function MMG3D_mmg3dcheck(mesh, met, sol, critmin, lmin, lmax, eltab, metRidTyp)
     preserve_signal_handlers() do
-        @ccall libmmg3d.MMG3D_mmg3dcheck(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, critmin::Cdouble, lmin::Cdouble, lmax::Cdouble, eltab::Ptr{Int32}, metRidTyp::Int8)::Cint
+        @ccall libmmg.MMG3D_mmg3dcheck(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, critmin::Cdouble, lmin::Cdouble, lmax::Cdouble, eltab::Ptr{Int32}, metRidTyp::Int8)::Cint
     end
 end
 
@@ -6576,7 +6576,7 @@ LIBMMG3D_EXPORT void MMG3D_searchqua(MMG5_pMesh mesh, MMG5_pSol met, double crit
 ```
 """
 function MMG3D_searchqua(mesh, met, critmin, eltab, metRidTyp)
-    @ccall libmmg3d.MMG3D_searchqua(mesh::MMG5_pMesh, met::MMG5_pSol, critmin::Cdouble, eltab::Ptr{Int32}, metRidTyp::Int8)::Cvoid
+    @ccall libmmg.MMG3D_searchqua(mesh::MMG5_pMesh, met::MMG5_pSol, critmin::Cdouble, eltab::Ptr{Int32}, metRidTyp::Int8)::Cvoid
 end
 
 """
@@ -6602,7 +6602,7 @@ LIBMMG3D_EXPORT int MMG3D_searchlen(MMG5_pMesh mesh, MMG5_pSol met, double lmin,
 ```
 """
 function MMG3D_searchlen(mesh, met, lmin, lmax, eltab, metRidTyp)
-    @ccall libmmg3d.MMG3D_searchlen(mesh::MMG5_pMesh, met::MMG5_pSol, lmin::Cdouble, lmax::Cdouble, eltab::Ptr{Int32}, metRidTyp::Int8)::Cint
+    @ccall libmmg.MMG3D_searchlen(mesh::MMG5_pMesh, met::MMG5_pSol, lmin::Cdouble, lmax::Cdouble, eltab::Ptr{Int32}, metRidTyp::Int8)::Cint
 end
 
 """
@@ -6639,7 +6639,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_adjaTet(MMG5_pMesh mesh,MMG5_int kel, MMG5_int lis
 ```
 """
 function MMG3D_Get_adjaTet(mesh, kel, listet)
-    @ccall libmmg3d.MMG3D_Get_adjaTet(mesh::MMG5_pMesh, kel::Int32, listet::Ptr{Int32})::Cint
+    @ccall libmmg.MMG3D_Get_adjaTet(mesh::MMG5_pMesh, kel::Int32, listet::Ptr{Int32})::Cint
 end
 
 """
@@ -6667,7 +6667,7 @@ LIBMMG3D_EXPORT int MMG3D_hashTetra(MMG5_pMesh mesh, int pack);
 ```
 """
 function MMG3D_hashTetra(mesh, pack)
-    @ccall libmmg3d.MMG3D_hashTetra(mesh::MMG5_pMesh, pack::Cint)::Cint
+    @ccall libmmg.MMG3D_hashTetra(mesh::MMG5_pMesh, pack::Cint)::Cint
 end
 
 """
@@ -6689,7 +6689,7 @@ LIBMMG3D_EXPORT int MMG3D_Set_constantSize(MMG5_pMesh mesh,MMG5_pSol met);
 ```
 """
 function MMG3D_Set_constantSize(mesh, met)
-    @ccall libmmg3d.MMG3D_Set_constantSize(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
+    @ccall libmmg.MMG3D_Set_constantSize(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
 end
 
 """
@@ -6711,7 +6711,7 @@ LIBMMG3D_EXPORT int MMG3D_switch_metricStorage(MMG5_pMesh mesh, MMG5_pSol met);
 ```
 """
 function MMG3D_switch_metricStorage(mesh, met)
-    @ccall libmmg3d.MMG3D_switch_metricStorage(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
+    @ccall libmmg.MMG3D_switch_metricStorage(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
 end
 
 """
@@ -6731,7 +6731,7 @@ LIBMMG3D_EXPORT void MMG3D_setfunc(MMG5_pMesh mesh,MMG5_pSol met);
 ```
 """
 function MMG3D_setfunc(mesh, met)
-    @ccall libmmg3d.MMG3D_setfunc(mesh::MMG5_pMesh, met::MMG5_pSol)::Cvoid
+    @ccall libmmg.MMG3D_setfunc(mesh::MMG5_pMesh, met::MMG5_pSol)::Cvoid
 end
 
 """
@@ -6757,7 +6757,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_numberOfNonBdyTriangles(MMG5_pMesh mesh, MMG5_int*
 ```
 """
 function MMG3D_Get_numberOfNonBdyTriangles(mesh, nb_tria)
-    @ccall libmmg3d.MMG3D_Get_numberOfNonBdyTriangles(mesh::MMG5_pMesh, nb_tria::Ptr{Int32})::Cint
+    @ccall libmmg.MMG3D_Get_numberOfNonBdyTriangles(mesh::MMG5_pMesh, nb_tria::Ptr{Int32})::Cint
 end
 
 """
@@ -6783,7 +6783,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_nonBdyTriangle(MMG5_pMesh mesh, MMG5_int* v0, MMG5
 ```
 """
 function MMG3D_Get_nonBdyTriangle(mesh, v0, v1, v2, ref, idx)
-    @ccall libmmg3d.MMG3D_Get_nonBdyTriangle(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, ref::Ptr{Int32}, idx::Int32)::Cint
+    @ccall libmmg.MMG3D_Get_nonBdyTriangle(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, ref::Ptr{Int32}, idx::Int32)::Cint
 end
 
 """
@@ -6811,7 +6811,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_tetFromTria(MMG5_pMesh mesh, MMG5_int ktri, MMG5_i
 ```
 """
 function MMG3D_Get_tetFromTria(mesh, ktri, ktet, iface)
-    @ccall libmmg3d.MMG3D_Get_tetFromTria(mesh::MMG5_pMesh, ktri::Int32, ktet::Ptr{Int32}, iface::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_tetFromTria(mesh::MMG5_pMesh, ktri::Int32, ktet::Ptr{Int32}, iface::Ptr{Cint})::Cint
 end
 
 """
@@ -6835,7 +6835,7 @@ LIBMMG3D_EXPORT int MMG3D_Get_tetsFromTria(MMG5_pMesh mesh, MMG5_int ktri, MMG5_
 ```
 """
 function MMG3D_Get_tetsFromTria(mesh, ktri, ktet, iface)
-    @ccall libmmg3d.MMG3D_Get_tetsFromTria(mesh::MMG5_pMesh, ktri::Int32, ktet::Ptr{Int32}, iface::Ptr{Cint})::Cint
+    @ccall libmmg.MMG3D_Get_tetsFromTria(mesh::MMG5_pMesh, ktri::Int32, ktet::Ptr{Int32}, iface::Ptr{Cint})::Cint
 end
 
 """
@@ -6864,7 +6864,7 @@ LIBMMG3D_EXPORT int MMG3D_Compute_eigenv(double m[6],double lambda[3],double vp[
 ```
 """
 function MMG3D_Compute_eigenv(m, lambda, vp)
-    @ccall libmmg3d.MMG3D_Compute_eigenv(m::Ptr{Cdouble}, lambda::Ptr{Cdouble}, vp::Ptr{NTuple{3, Cdouble}})::Cint
+    @ccall libmmg.MMG3D_Compute_eigenv(m::Ptr{Cdouble}, lambda::Ptr{Cdouble}, vp::Ptr{NTuple{3, Cdouble}})::Cint
 end
 
 """
@@ -6883,7 +6883,7 @@ LIBMMG3D_EXPORT int MMG3D_Clean_isoSurf(MMG5_pMesh mesh);
 ```
 """
 function MMG3D_Clean_isoSurf(mesh)
-    @ccall libmmg3d.MMG3D_Clean_isoSurf(mesh::MMG5_pMesh)::Cint
+    @ccall libmmg.MMG3D_Clean_isoSurf(mesh::MMG5_pMesh)::Cint
 end
 
 """
@@ -6901,7 +6901,7 @@ LIBMMG3D_EXPORT void MMG3D_Free_solutions(MMG5_pMesh mesh,MMG5_pSol sol);
 ```
 """
 function MMG3D_Free_solutions(mesh, sol)
-    @ccall libmmg3d.MMG3D_Free_solutions(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
+    @ccall libmmg.MMG3D_Free_solutions(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
 end
 
 """
@@ -6915,7 +6915,7 @@ LIBMMG3D_EXPORT void MMG3D_Set_commonFunc(void);
 ```
 """
 function MMG3D_Set_commonFunc()
-    @ccall libmmg3d.MMG3D_Set_commonFunc()::Cvoid
+    @ccall libmmg.MMG3D_Set_commonFunc()::Cvoid
 end
 
 """
@@ -7011,7 +7011,7 @@ LIBMMGS_EXPORT void MMGS_Init_fileNames(MMG5_pMesh mesh, MMG5_pSol sol);
 ```
 """
 function MMGS_Init_fileNames(mesh, sol)
-    @ccall libmmgs.MMGS_Init_fileNames(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
+    @ccall libmmg.MMGS_Init_fileNames(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
 end
 
 """
@@ -7030,7 +7030,7 @@ LIBMMGS_EXPORT void MMGS_Init_parameters(MMG5_pMesh mesh);
 ```
 """
 function MMGS_Init_parameters(mesh)
-    @ccall libmmgs.MMGS_Init_parameters(mesh::MMG5_pMesh)::Cvoid
+    @ccall libmmg.MMGS_Init_parameters(mesh::MMG5_pMesh)::Cvoid
 end
 
 """
@@ -7050,7 +7050,7 @@ LIBMMGS_EXPORT int MMGS_Set_inputMeshName(MMG5_pMesh mesh, const char* meshin);
 ```
 """
 function MMGS_Set_inputMeshName(mesh, meshin)
-    @ccall libmmgs.MMGS_Set_inputMeshName(mesh::MMG5_pMesh, meshin::Cstring)::Cint
+    @ccall libmmg.MMGS_Set_inputMeshName(mesh::MMG5_pMesh, meshin::Cstring)::Cint
 end
 
 """
@@ -7070,7 +7070,7 @@ LIBMMGS_EXPORT int MMGS_Set_outputMeshName(MMG5_pMesh mesh, const char* meshout)
 ```
 """
 function MMGS_Set_outputMeshName(mesh, meshout)
-    @ccall libmmgs.MMGS_Set_outputMeshName(mesh::MMG5_pMesh, meshout::Cstring)::Cint
+    @ccall libmmg.MMGS_Set_outputMeshName(mesh::MMG5_pMesh, meshout::Cstring)::Cint
 end
 
 """
@@ -7091,7 +7091,7 @@ LIBMMGS_EXPORT int MMGS_Set_inputSolName(MMG5_pMesh mesh,MMG5_pSol sol, const ch
 ```
 """
 function MMGS_Set_inputSolName(mesh, sol, solin)
-    @ccall libmmgs.MMGS_Set_inputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solin::Cstring)::Cint
+    @ccall libmmg.MMGS_Set_inputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solin::Cstring)::Cint
 end
 
 """
@@ -7112,7 +7112,7 @@ LIBMMGS_EXPORT int MMGS_Set_outputSolName(MMG5_pMesh mesh,MMG5_pSol sol, const c
 ```
 """
 function MMGS_Set_outputSolName(mesh, sol, solout)
-    @ccall libmmgs.MMGS_Set_outputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solout::Cstring)::Cint
+    @ccall libmmg.MMGS_Set_outputSolName(mesh::MMG5_pMesh, sol::MMG5_pSol, solout::Cstring)::Cint
 end
 
 """
@@ -7132,7 +7132,7 @@ LIBMMGS_EXPORT int MMGS_Set_inputParamName(MMG5_pMesh mesh, const char* fparamin
 ```
 """
 function MMGS_Set_inputParamName(mesh, fparamin)
-    @ccall libmmgs.MMGS_Set_inputParamName(mesh::MMG5_pMesh, fparamin::Cstring)::Cint
+    @ccall libmmg.MMGS_Set_inputParamName(mesh::MMG5_pMesh, fparamin::Cstring)::Cint
 end
 
 """
@@ -7157,7 +7157,7 @@ LIBMMGS_EXPORT int MMGS_Set_solSize(MMG5_pMesh mesh, MMG5_pSol sol, int typEntit
 ```
 """
 function MMGS_Set_solSize(mesh, sol, typEntity, np, typSol)
-    @ccall libmmgs.MMGS_Set_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Cint, np::Int32, typSol::Cint)::Cint
+    @ccall libmmg.MMGS_Set_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Cint, np::Int32, typSol::Cint)::Cint
 end
 
 """
@@ -7182,7 +7182,7 @@ LIBMMGS_EXPORT int MMGS_Set_solsAtVerticesSize(MMG5_pMesh mesh, MMG5_pSol *sol,i
 ```
 """
 function MMGS_Set_solsAtVerticesSize(mesh, sol, nsols, nentities, typSol)
-    @ccall libmmgs.MMGS_Set_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Cint, nentities::Int32, typSol::Ptr{Cint})::Cint
+    @ccall libmmg.MMGS_Set_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Cint, nentities::Int32, typSol::Ptr{Cint})::Cint
 end
 
 """
@@ -7206,7 +7206,7 @@ LIBMMGS_EXPORT int MMGS_Set_meshSize(MMG5_pMesh mesh, MMG5_int np, MMG5_int nt, 
 ```
 """
 function MMGS_Set_meshSize(mesh, np, nt, na)
-    @ccall libmmgs.MMGS_Set_meshSize(mesh::MMG5_pMesh, np::Int32, nt::Int32, na::Int32)::Cint
+    @ccall libmmg.MMGS_Set_meshSize(mesh::MMG5_pMesh, np::Int32, nt::Int32, na::Int32)::Cint
 end
 
 """
@@ -7232,7 +7232,7 @@ LIBMMGS_EXPORT int MMGS_Set_vertex(MMG5_pMesh mesh, double c0, double c1, double
 ```
 """
 function MMGS_Set_vertex(mesh, c0, c1, c2, ref, pos)
-    @ccall libmmgs.MMGS_Set_vertex(mesh::MMG5_pMesh, c0::Cdouble, c1::Cdouble, c2::Cdouble, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMGS_Set_vertex(mesh::MMG5_pMesh, c0::Cdouble, c1::Cdouble, c2::Cdouble, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -7277,7 +7277,7 @@ LIBMMGS_EXPORT int MMGS_Set_vertices(MMG5_pMesh mesh, double *vertices,MMG5_int 
 ```
 """
 function MMGS_Set_vertices(mesh, vertices, refs)
-    @ccall libmmgs.MMGS_Set_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMGS_Set_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -7303,7 +7303,7 @@ LIBMMGS_EXPORT int MMGS_Set_triangle(MMG5_pMesh mesh, MMG5_int v0, MMG5_int v1, 
 ```
 """
 function MMGS_Set_triangle(mesh, v0, v1, v2, ref, pos)
-    @ccall libmmgs.MMGS_Set_triangle(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMGS_Set_triangle(mesh::MMG5_pMesh, v0::Int32, v1::Int32, v2::Int32, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -7336,7 +7336,7 @@ LIBMMGS_EXPORT int MMGS_Set_triangles(MMG5_pMesh mesh, MMG5_int *tria, MMG5_int 
 ```
 """
 function MMGS_Set_triangles(mesh, tria, refs)
-    @ccall libmmgs.MMGS_Set_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMGS_Set_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -7361,7 +7361,7 @@ LIBMMGS_EXPORT int MMGS_Set_edge(MMG5_pMesh mesh, MMG5_int v0, MMG5_int v1, MMG5
 ```
 """
 function MMGS_Set_edge(mesh, v0, v1, ref, pos)
-    @ccall libmmgs.MMGS_Set_edge(mesh::MMG5_pMesh, v0::Int32, v1::Int32, ref::Int32, pos::Int32)::Cint
+    @ccall libmmg.MMGS_Set_edge(mesh::MMG5_pMesh, v0::Int32, v1::Int32, ref::Int32, pos::Int32)::Cint
 end
 
 """
@@ -7383,7 +7383,7 @@ LIBMMGS_EXPORT int MMGS_Set_corner(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMGS_Set_corner(mesh, k)
-    @ccall libmmgs.MMGS_Set_corner(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMGS_Set_corner(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -7406,7 +7406,7 @@ LIBMMGS_EXPORT int MMGS_Unset_corner(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMGS_Unset_corner(mesh, k)
-    @ccall libmmgs.MMGS_Unset_corner(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMGS_Unset_corner(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -7428,7 +7428,7 @@ LIBMMGS_EXPORT int MMGS_Set_requiredVertex(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMGS_Set_requiredVertex(mesh, k)
-    @ccall libmmgs.MMGS_Set_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMGS_Set_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -7450,7 +7450,7 @@ LIBMMGS_EXPORT int MMGS_Unset_requiredVertex(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMGS_Unset_requiredVertex(mesh, k)
-    @ccall libmmgs.MMGS_Unset_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMGS_Unset_requiredVertex(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -7472,7 +7472,7 @@ LIBMMGS_EXPORT int MMGS_Set_requiredTriangle(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMGS_Set_requiredTriangle(mesh, k)
-    @ccall libmmgs.MMGS_Set_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMGS_Set_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -7494,7 +7494,7 @@ LIBMMGS_EXPORT int MMGS_Unset_requiredTriangle(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMGS_Unset_requiredTriangle(mesh, k)
-    @ccall libmmgs.MMGS_Unset_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMGS_Unset_requiredTriangle(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -7516,7 +7516,7 @@ LIBMMGS_EXPORT int MMGS_Set_ridge(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMGS_Set_ridge(mesh, k)
-    @ccall libmmgs.MMGS_Set_ridge(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMGS_Set_ridge(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -7538,7 +7538,7 @@ LIBMMGS_EXPORT int MMGS_Unset_ridge(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMGS_Unset_ridge(mesh, k)
-    @ccall libmmgs.MMGS_Unset_ridge(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMGS_Unset_ridge(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -7560,7 +7560,7 @@ LIBMMGS_EXPORT int MMGS_Set_requiredEdge(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMGS_Set_requiredEdge(mesh, k)
-    @ccall libmmgs.MMGS_Set_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMGS_Set_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -7582,7 +7582,7 @@ LIBMMGS_EXPORT int MMGS_Unset_requiredEdge(MMG5_pMesh mesh, MMG5_int k);
 ```
 """
 function MMGS_Unset_requiredEdge(mesh, k)
-    @ccall libmmgs.MMGS_Unset_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
+    @ccall libmmg.MMGS_Unset_requiredEdge(mesh::MMG5_pMesh, k::Int32)::Cint
 end
 
 """
@@ -7603,7 +7603,7 @@ LIBMMGS_EXPORT int MMGS_Set_edges(MMG5_pMesh mesh, MMG5_int *edges, MMG5_int* re
 ```
 """
 function MMGS_Set_edges(mesh, edges, refs)
-    @ccall libmmgs.MMGS_Set_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32})::Cint
+    @ccall libmmg.MMGS_Set_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32})::Cint
 end
 
 """
@@ -7626,7 +7626,7 @@ LIBMMGS_EXPORT int MMGS_Get_edges(MMG5_pMesh mesh,MMG5_int *edges,MMG5_int* refs
 ```
 """
 function MMGS_Get_edges(mesh, edges, refs, areRidges, areRequired)
-    @ccall libmmgs.MMGS_Get_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32}, areRidges::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMGS_Get_edges(mesh::MMG5_pMesh, edges::Ptr{Int32}, refs::Ptr{Int32}, areRidges::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -7651,7 +7651,7 @@ LIBMMGS_EXPORT int MMGS_Set_normalAtVertex(MMG5_pMesh mesh, MMG5_int k, double n
 ```
 """
 function MMGS_Set_normalAtVertex(mesh, k, n0, n1, n2)
-    @ccall libmmgs.MMGS_Set_normalAtVertex(mesh::MMG5_pMesh, k::Int32, n0::Cdouble, n1::Cdouble, n2::Cdouble)::Cint
+    @ccall libmmg.MMGS_Set_normalAtVertex(mesh::MMG5_pMesh, k::Int32, n0::Cdouble, n1::Cdouble, n2::Cdouble)::Cint
 end
 
 """
@@ -7672,7 +7672,7 @@ double MMGS_Get_triangleQuality(MMG5_pMesh mesh, MMG5_pSol met, MMG5_int k);
 ```
 """
 function MMGS_Get_triangleQuality(mesh, met, k)
-    @ccall libmmgs.MMGS_Get_triangleQuality(mesh::MMG5_pMesh, met::MMG5_pSol, k::Int32)::Cdouble
+    @ccall libmmg.MMGS_Get_triangleQuality(mesh::MMG5_pMesh, met::MMG5_pSol, k::Int32)::Cdouble
 end
 
 """
@@ -7695,7 +7695,7 @@ LIBMMGS_EXPORT int MMGS_Set_scalarSol(MMG5_pSol met, double s, MMG5_int pos);
 ```
 """
 function MMGS_Set_scalarSol(met, s, pos)
-    @ccall libmmgs.MMGS_Set_scalarSol(met::MMG5_pSol, s::Cdouble, pos::Int32)::Cint
+    @ccall libmmg.MMGS_Set_scalarSol(met::MMG5_pSol, s::Cdouble, pos::Int32)::Cint
 end
 
 """
@@ -7715,7 +7715,7 @@ LIBMMGS_EXPORT int MMGS_Set_scalarSols(MMG5_pSol met, double *s);
 ```
 """
 function MMGS_Set_scalarSols(met, s)
-    @ccall libmmgs.MMGS_Set_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Set_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -7746,7 +7746,7 @@ LIBMMGS_EXPORT int MMGS_Set_vectorSol(MMG5_pSol met, double vx,double vy, double
 ```
 """
 function MMGS_Set_vectorSol(met, vx, vy, vz, pos)
-    @ccall libmmgs.MMGS_Set_vectorSol(met::MMG5_pSol, vx::Cdouble, vy::Cdouble, vz::Cdouble, pos::Int32)::Cint
+    @ccall libmmg.MMGS_Set_vectorSol(met::MMG5_pSol, vx::Cdouble, vy::Cdouble, vz::Cdouble, pos::Int32)::Cint
 end
 
 """
@@ -7768,7 +7768,7 @@ LIBMMGS_EXPORT int MMGS_Set_vectorSols(MMG5_pSol met, double *sols);
 ```
 """
 function MMGS_Set_vectorSols(met, sols)
-    @ccall libmmgs.MMGS_Set_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Set_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -7796,7 +7796,7 @@ LIBMMGS_EXPORT int MMGS_Set_tensorSol(MMG5_pSol met, double m11,double m12, doub
 ```
 """
 function MMGS_Set_tensorSol(met, m11, m12, m13, m22, m23, m33, pos)
-    @ccall libmmgs.MMGS_Set_tensorSol(met::MMG5_pSol, m11::Cdouble, m12::Cdouble, m13::Cdouble, m22::Cdouble, m23::Cdouble, m33::Cdouble, pos::Int32)::Cint
+    @ccall libmmg.MMGS_Set_tensorSol(met::MMG5_pSol, m11::Cdouble, m12::Cdouble, m13::Cdouble, m22::Cdouble, m23::Cdouble, m33::Cdouble, pos::Int32)::Cint
 end
 
 """
@@ -7816,7 +7816,7 @@ LIBMMGS_EXPORT int MMGS_Set_tensorSols(MMG5_pSol met, double *sols);
 ```
 """
 function MMGS_Set_tensorSols(met, sols)
-    @ccall libmmgs.MMGS_Set_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Set_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -7842,7 +7842,7 @@ LIBMMGS_EXPORT int MMGS_Set_ithSol_inSolsAtVertices(MMG5_pSol sol, int i, double
 ```
 """
 function MMGS_Set_ithSol_inSolsAtVertices(sol, i, s, pos)
-    @ccall libmmgs.MMGS_Set_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
+    @ccall libmmg.MMGS_Set_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
 end
 
 """
@@ -7865,7 +7865,7 @@ LIBMMGS_EXPORT int MMGS_Set_ithSols_inSolsAtVertices(MMG5_pSol sol,int i, double
 ```
 """
 function MMGS_Set_ithSols_inSolsAtVertices(sol, i, s)
-    @ccall libmmgs.MMGS_Set_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Set_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -7887,7 +7887,7 @@ LIBMMGS_EXPORT int MMGS_Chk_meshData(MMG5_pMesh mesh, MMG5_pSol met);
 ```
 """
 function MMGS_Chk_meshData(mesh, met)
-    @ccall libmmgs.MMGS_Chk_meshData(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
+    @ccall libmmg.MMGS_Chk_meshData(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
 end
 
 """
@@ -7913,7 +7913,7 @@ LIBMMGS_EXPORT int MMGS_Set_iparameter(MMG5_pMesh mesh,MMG5_pSol sol, int iparam
 ```
 """
 function MMGS_Set_iparameter(mesh, sol, iparam, val)
-    @ccall libmmgs.MMGS_Set_iparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, iparam::Cint, val::Int32)::Cint
+    @ccall libmmg.MMGS_Set_iparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, iparam::Cint, val::Int32)::Cint
 end
 
 """
@@ -7937,7 +7937,7 @@ LIBMMGS_EXPORT int MMGS_Set_dparameter(MMG5_pMesh mesh,MMG5_pSol sol, int dparam
 ```
 """
 function MMGS_Set_dparameter(mesh, sol, dparam, val)
-    @ccall libmmgs.MMGS_Set_dparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, dparam::Cint, val::Cdouble)::Cint
+    @ccall libmmg.MMGS_Set_dparameter(mesh::MMG5_pMesh, sol::MMG5_pSol, dparam::Cint, val::Cdouble)::Cint
 end
 
 """
@@ -7964,7 +7964,7 @@ LIBMMGS_EXPORT int MMGS_Set_localParameter(MMG5_pMesh mesh, MMG5_pSol sol, int t
 ```
 """
 function MMGS_Set_localParameter(mesh, sol, typ, ref, hmin, hmax, hausd)
-    @ccall libmmgs.MMGS_Set_localParameter(mesh::MMG5_pMesh, sol::MMG5_pSol, typ::Cint, ref::Int32, hmin::Cdouble, hmax::Cdouble, hausd::Cdouble)::Cint
+    @ccall libmmg.MMGS_Set_localParameter(mesh::MMG5_pMesh, sol::MMG5_pSol, typ::Cint, ref::Int32, hmin::Cdouble, hmax::Cdouble, hausd::Cdouble)::Cint
 end
 
 """
@@ -7990,7 +7990,7 @@ LIBMMGS_EXPORT int MMGS_Set_multiMat(MMG5_pMesh mesh, MMG5_pSol sol,MMG5_int ref
 ```
 """
 function MMGS_Set_multiMat(mesh, sol, ref, split, rmin, rplus)
-    @ccall libmmgs.MMGS_Set_multiMat(mesh::MMG5_pMesh, sol::MMG5_pSol, ref::Int32, split::Cint, rmin::Int32, rplus::Int32)::Cint
+    @ccall libmmg.MMGS_Set_multiMat(mesh::MMG5_pMesh, sol::MMG5_pSol, ref::Int32, split::Cint, rmin::Int32, rplus::Int32)::Cint
 end
 
 """
@@ -8013,7 +8013,7 @@ LIBMMGS_EXPORT int MMGS_Set_lsBaseReference(MMG5_pMesh mesh, MMG5_pSol sol,MMG5_
 ```
 """
 function MMGS_Set_lsBaseReference(mesh, sol, br)
-    @ccall libmmgs.MMGS_Set_lsBaseReference(mesh::MMG5_pMesh, sol::MMG5_pSol, br::Int32)::Cint
+    @ccall libmmg.MMGS_Set_lsBaseReference(mesh::MMG5_pMesh, sol::MMG5_pSol, br::Int32)::Cint
 end
 
 """
@@ -8037,7 +8037,7 @@ LIBMMGS_EXPORT int MMGS_Get_meshSize(MMG5_pMesh mesh, MMG5_int* np, MMG5_int* nt
 ```
 """
 function MMGS_Get_meshSize(mesh, np, nt, na)
-    @ccall libmmgs.MMGS_Get_meshSize(mesh::MMG5_pMesh, np::Ptr{Int32}, nt::Ptr{Int32}, na::Ptr{Int32})::Cint
+    @ccall libmmg.MMGS_Get_meshSize(mesh::MMG5_pMesh, np::Ptr{Int32}, nt::Ptr{Int32}, na::Ptr{Int32})::Cint
 end
 
 """
@@ -8060,7 +8060,7 @@ LIBMMGS_EXPORT int MMGS_Get_solSize(MMG5_pMesh mesh, MMG5_pSol sol, int* typEnti
 ```
 """
 function MMGS_Get_solSize(mesh, sol, typEntity, np, typSol)
-    @ccall libmmgs.MMGS_Get_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Ptr{Cint}, np::Ptr{Int32}, typSol::Ptr{Cint})::Cint
+    @ccall libmmg.MMGS_Get_solSize(mesh::MMG5_pMesh, sol::MMG5_pSol, typEntity::Ptr{Cint}, np::Ptr{Int32}, typSol::Ptr{Cint})::Cint
 end
 
 """
@@ -8083,7 +8083,7 @@ LIBMMGS_EXPORT int MMGS_Get_solsAtVerticesSize(MMG5_pMesh mesh, MMG5_pSol* sol,i
 ```
 """
 function MMGS_Get_solsAtVerticesSize(mesh, sol, nsols, nentities, typSol)
-    @ccall libmmgs.MMGS_Get_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Ptr{Cint}, nentities::Ptr{Int32}, typSol::Ptr{Cint})::Cint
+    @ccall libmmg.MMGS_Get_solsAtVerticesSize(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, nsols::Ptr{Cint}, nentities::Ptr{Int32}, typSol::Ptr{Cint})::Cint
 end
 
 """
@@ -8110,7 +8110,7 @@ LIBMMGS_EXPORT int MMGS_Get_vertex(MMG5_pMesh mesh, double* c0, double* c1, doub
 ```
 """
 function MMGS_Get_vertex(mesh, c0, c1, c2, ref, isCorner, isRequired)
-    @ccall libmmgs.MMGS_Get_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, c2::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMGS_Get_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, c2::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -8138,7 +8138,7 @@ LIBMMGS_EXPORT int MMGS_GetByIdx_vertex(MMG5_pMesh mesh, double* c0, double* c1,
 ```
 """
 function MMGS_GetByIdx_vertex(mesh, c0, c1, c2, ref, isCorner, isRequired, idx)
-    @ccall libmmgs.MMGS_GetByIdx_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, c2::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint}, idx::Int32)::Cint
+    @ccall libmmg.MMGS_GetByIdx_vertex(mesh::MMG5_pMesh, c0::Ptr{Cdouble}, c1::Ptr{Cdouble}, c2::Ptr{Cdouble}, ref::Ptr{Int32}, isCorner::Ptr{Cint}, isRequired::Ptr{Cint}, idx::Int32)::Cint
 end
 
 """
@@ -8161,7 +8161,7 @@ LIBMMGS_EXPORT int MMGS_Get_vertices(MMG5_pMesh mesh, double* vertices, MMG5_int
 ```
 """
 function MMGS_Get_vertices(mesh, vertices, refs, areCorners, areRequired)
-    @ccall libmmgs.MMGS_Get_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32}, areCorners::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMGS_Get_vertices(mesh::MMG5_pMesh, vertices::Ptr{Cdouble}, refs::Ptr{Int32}, areCorners::Ptr{Cint}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -8187,7 +8187,7 @@ LIBMMGS_EXPORT int MMGS_Get_triangle(MMG5_pMesh mesh, MMG5_int* v0, MMG5_int* v1
 ```
 """
 function MMGS_Get_triangle(mesh, v0, v1, v2, ref, isRequired)
-    @ccall libmmgs.MMGS_Get_triangle(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMGS_Get_triangle(mesh::MMG5_pMesh, v0::Ptr{Int32}, v1::Ptr{Int32}, v2::Ptr{Int32}, ref::Ptr{Int32}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -8209,7 +8209,7 @@ LIBMMGS_EXPORT int MMGS_Get_triangles(MMG5_pMesh mesh, MMG5_int* tria, MMG5_int*
 ```
 """
 function MMGS_Get_triangles(mesh, tria, refs, areRequired)
-    @ccall libmmgs.MMGS_Get_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMGS_Get_triangles(mesh::MMG5_pMesh, tria::Ptr{Int32}, refs::Ptr{Int32}, areRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -8235,7 +8235,7 @@ LIBMMGS_EXPORT int MMGS_Get_edge(MMG5_pMesh mesh, MMG5_int* e0, MMG5_int* e1, MM
 ```
 """
 function MMGS_Get_edge(mesh, e0, e1, ref, isRidge, isRequired)
-    @ccall libmmgs.MMGS_Get_edge(mesh::MMG5_pMesh, e0::Ptr{Int32}, e1::Ptr{Int32}, ref::Ptr{Int32}, isRidge::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
+    @ccall libmmg.MMGS_Get_edge(mesh::MMG5_pMesh, e0::Ptr{Int32}, e1::Ptr{Int32}, ref::Ptr{Int32}, isRidge::Ptr{Cint}, isRequired::Ptr{Cint})::Cint
 end
 
 """
@@ -8260,7 +8260,7 @@ LIBMMGS_EXPORT int MMGS_Get_normalAtVertex(MMG5_pMesh mesh, MMG5_int k, double *
 ```
 """
 function MMGS_Get_normalAtVertex(mesh, k, n0, n1, n2)
-    @ccall libmmgs.MMGS_Get_normalAtVertex(mesh::MMG5_pMesh, k::Int32, n0::Ptr{Cdouble}, n1::Ptr{Cdouble}, n2::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Get_normalAtVertex(mesh::MMG5_pMesh, k::Int32, n0::Ptr{Cdouble}, n1::Ptr{Cdouble}, n2::Ptr{Cdouble})::Cint
 end
 
 """
@@ -8282,7 +8282,7 @@ LIBMMGS_EXPORT int MMGS_Get_scalarSol(MMG5_pSol met, double* s);
 ```
 """
 function MMGS_Get_scalarSol(met, s)
-    @ccall libmmgs.MMGS_Get_scalarSol(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Get_scalarSol(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -8302,7 +8302,7 @@ LIBMMGS_EXPORT int MMGS_Get_scalarSols(MMG5_pSol met, double* s);
 ```
 """
 function MMGS_Get_scalarSols(met, s)
-    @ccall libmmgs.MMGS_Get_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Get_scalarSols(met::MMG5_pSol, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -8332,7 +8332,7 @@ LIBMMGS_EXPORT int MMGS_Get_vectorSol(MMG5_pSol met, double* vx, double* vy, dou
 ```
 """
 function MMGS_Get_vectorSol(met, vx, vy, vz)
-    @ccall libmmgs.MMGS_Get_vectorSol(met::MMG5_pSol, vx::Ptr{Cdouble}, vy::Ptr{Cdouble}, vz::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Get_vectorSol(met::MMG5_pSol, vx::Ptr{Cdouble}, vy::Ptr{Cdouble}, vz::Ptr{Cdouble})::Cint
 end
 
 """
@@ -8354,7 +8354,7 @@ LIBMMGS_EXPORT int MMGS_Get_vectorSols(MMG5_pSol met, double* sols);
 ```
 """
 function MMGS_Get_vectorSols(met, sols)
-    @ccall libmmgs.MMGS_Get_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Get_vectorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -8387,7 +8387,7 @@ LIBMMGS_EXPORT int MMGS_Get_tensorSol(MMG5_pSol met, double *m11, double *m12, d
 ```
 """
 function MMGS_Get_tensorSol(met, m11, m12, m13, m22, m23, m33)
-    @ccall libmmgs.MMGS_Get_tensorSol(met::MMG5_pSol, m11::Ptr{Cdouble}, m12::Ptr{Cdouble}, m13::Ptr{Cdouble}, m22::Ptr{Cdouble}, m23::Ptr{Cdouble}, m33::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Get_tensorSol(met::MMG5_pSol, m11::Ptr{Cdouble}, m12::Ptr{Cdouble}, m13::Ptr{Cdouble}, m22::Ptr{Cdouble}, m23::Ptr{Cdouble}, m33::Ptr{Cdouble})::Cint
 end
 
 """
@@ -8407,7 +8407,7 @@ LIBMMGS_EXPORT int MMGS_Get_tensorSols(MMG5_pSol met, double *sols);
 ```
 """
 function MMGS_Get_tensorSols(met, sols)
-    @ccall libmmgs.MMGS_Get_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Get_tensorSols(met::MMG5_pSol, sols::Ptr{Cdouble})::Cint
 end
 
 """
@@ -8431,7 +8431,7 @@ LIBMMGS_EXPORT int MMGS_Get_ithSol_inSolsAtVertices(MMG5_pSol sol, int i, double
 ```
 """
 function MMGS_Get_ithSol_inSolsAtVertices(sol, i, s, pos)
-    @ccall libmmgs.MMGS_Get_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
+    @ccall libmmg.MMGS_Get_ithSol_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble}, pos::Int32)::Cint
 end
 
 """
@@ -8454,7 +8454,7 @@ LIBMMGS_EXPORT int MMGS_Get_ithSols_inSolsAtVertices(MMG5_pSol sol, int i, doubl
 ```
 """
 function MMGS_Get_ithSols_inSolsAtVertices(sol, i, s)
-    @ccall libmmgs.MMGS_Get_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
+    @ccall libmmg.MMGS_Get_ithSols_inSolsAtVertices(sol::MMG5_pSol, i::Cint, s::Ptr{Cdouble})::Cint
 end
 
 """
@@ -8476,7 +8476,7 @@ LIBMMGS_EXPORT int MMGS_Get_iparameter(MMG5_pMesh mesh, MMG5_int iparam);
 ```
 """
 function MMGS_Get_iparameter(mesh, iparam)
-    @ccall libmmgs.MMGS_Get_iparameter(mesh::MMG5_pMesh, iparam::Int32)::Cint
+    @ccall libmmg.MMGS_Get_iparameter(mesh::MMG5_pMesh, iparam::Int32)::Cint
 end
 
 """
@@ -8498,7 +8498,7 @@ LIBMMGS_EXPORT int MMGS_loadMesh(MMG5_pMesh mesh, const char* filename);
 ```
 """
 function MMGS_loadMesh(mesh, filename)
-    @ccall libmmgs.MMGS_loadMesh(mesh::MMG5_pMesh, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadMesh(mesh::MMG5_pMesh, filename::Cstring)::Cint
 end
 
 """
@@ -8522,7 +8522,7 @@ LIBMMGS_EXPORT int MMGS_loadVtpMesh(MMG5_pMesh mesh, MMG5_pSol met, MMG5_pSol so
 ```
 """
 function MMGS_loadVtpMesh(mesh, met, sol, filename)
-    @ccall libmmgs.MMGS_loadVtpMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadVtpMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -8545,7 +8545,7 @@ LIBMMGS_EXPORT int MMGS_loadVtpMesh_and_allData(MMG5_pMesh mesh, MMG5_pSol *sol,
 ```
 """
 function MMGS_loadVtpMesh_and_allData(mesh, sol, filename)
-    @ccall libmmgs.MMGS_loadVtpMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadVtpMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -8569,7 +8569,7 @@ LIBMMGS_EXPORT int MMGS_loadVtuMesh(MMG5_pMesh mesh, MMG5_pSol met, MMG5_pSol so
 ```
 """
 function MMGS_loadVtuMesh(mesh, met, sol, filename)
-    @ccall libmmgs.MMGS_loadVtuMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadVtuMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -8592,7 +8592,7 @@ LIBMMGS_EXPORT int MMGS_loadVtuMesh_and_allData(MMG5_pMesh mesh, MMG5_pSol *sol,
 ```
 """
 function MMGS_loadVtuMesh_and_allData(mesh, sol, filename)
-    @ccall libmmgs.MMGS_loadVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -8616,7 +8616,7 @@ LIBMMGS_EXPORT int MMGS_loadVtkMesh(MMG5_pMesh mesh, MMG5_pSol met, MMG5_pSol so
 ```
 """
 function MMGS_loadVtkMesh(mesh, met, sol, filename)
-    @ccall libmmgs.MMGS_loadVtkMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadVtkMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -8639,7 +8639,7 @@ LIBMMGS_EXPORT int MMGS_loadVtkMesh_and_allData(MMG5_pMesh mesh, MMG5_pSol *sol,
 ```
 """
 function MMGS_loadVtkMesh_and_allData(mesh, sol, filename)
-    @ccall libmmgs.MMGS_loadVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -8662,7 +8662,7 @@ LIBMMGS_EXPORT int MMGS_loadMshMesh(MMG5_pMesh mesh, MMG5_pSol sol, const char *
 ```
 """
 function MMGS_loadMshMesh(mesh, sol, filename)
-    @ccall libmmgs.MMGS_loadMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -8685,7 +8685,7 @@ LIBMMGS_EXPORT int MMGS_loadMshMesh_and_allData(MMG5_pMesh mesh, MMG5_pSol *sol,
 ```
 """
 function MMGS_loadMshMesh_and_allData(mesh, sol, filename)
-    @ccall libmmgs.MMGS_loadMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -8707,7 +8707,7 @@ LIBMMGS_EXPORT int MMGS_loadGenericMesh(MMG5_pMesh mesh, MMG5_pSol met, MMG5_pSo
 ```
 """
 function MMGS_loadGenericMesh(mesh, met, sol, filename)
-    @ccall libmmgs.MMGS_loadGenericMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadGenericMesh(mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -8729,7 +8729,7 @@ LIBMMGS_EXPORT int MMGS_saveMesh(MMG5_pMesh mesh, const char *filename);
 ```
 """
 function MMGS_saveMesh(mesh, filename)
-    @ccall libmmgs.MMGS_saveMesh(mesh::MMG5_pMesh, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveMesh(mesh::MMG5_pMesh, filename::Cstring)::Cint
 end
 
 """
@@ -8752,7 +8752,7 @@ LIBMMGS_EXPORT int MMGS_saveMshMesh(MMG5_pMesh mesh, MMG5_pSol sol, const char *
 ```
 """
 function MMGS_saveMshMesh(mesh, sol, filename)
-    @ccall libmmgs.MMGS_saveMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveMshMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -8775,7 +8775,7 @@ LIBMMGS_EXPORT int MMGS_saveMshMesh_and_allData(MMG5_pMesh mesh, MMG5_pSol *sol,
 ```
 """
 function MMGS_saveMshMesh_and_allData(mesh, sol, filename)
-    @ccall libmmgs.MMGS_saveMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveMshMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -8796,7 +8796,7 @@ LIBMMGS_EXPORT int MMGS_saveVtkMesh(MMG5_pMesh mesh, MMG5_pSol sol, const char *
 ```
 """
 function MMGS_saveVtkMesh(mesh, sol, filename)
-    @ccall libmmgs.MMGS_saveVtkMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveVtkMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -8819,7 +8819,7 @@ LIBMMGS_EXPORT int MMGS_saveVtkMesh_and_allData(MMG5_pMesh mesh, MMG5_pSol *sol,
 ```
 """
 function MMGS_saveVtkMesh_and_allData(mesh, sol, filename)
-    @ccall libmmgs.MMGS_saveVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveVtkMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -8840,7 +8840,7 @@ LIBMMGS_EXPORT int MMGS_saveVtuMesh(MMG5_pMesh mesh, MMG5_pSol sol, const char *
 ```
 """
 function MMGS_saveVtuMesh(mesh, sol, filename)
-    @ccall libmmgs.MMGS_saveVtuMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveVtuMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -8861,7 +8861,7 @@ LIBMMGS_EXPORT int MMGS_saveVtuMesh_and_allData(MMG5_pMesh mesh, MMG5_pSol *sol,
 ```
 """
 function MMGS_saveVtuMesh_and_allData(mesh, sol, filename)
-    @ccall libmmgs.MMGS_saveVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveVtuMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -8884,7 +8884,7 @@ LIBMMGS_EXPORT int MMGS_saveVtpMesh(MMG5_pMesh mesh, MMG5_pSol sol, const char *
 ```
 """
 function MMGS_saveVtpMesh(mesh, sol, filename)
-    @ccall libmmgs.MMGS_saveVtpMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveVtpMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -8907,7 +8907,7 @@ LIBMMGS_EXPORT int MMGS_saveVtpMesh_and_allData(MMG5_pMesh mesh, MMG5_pSol *sol,
 ```
 """
 function MMGS_saveVtpMesh_and_allData(mesh, sol, filename)
-    @ccall libmmgs.MMGS_saveVtpMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveVtpMesh_and_allData(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -8927,7 +8927,7 @@ LIBMMGS_EXPORT int MMGS_saveGenericMesh(MMG5_pMesh mesh, MMG5_pSol sol, const ch
 ```
 """
 function MMGS_saveGenericMesh(mesh, sol, filename)
-    @ccall libmmgs.MMGS_saveGenericMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveGenericMesh(mesh::MMG5_pMesh, sol::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -8950,7 +8950,7 @@ LIBMMGS_EXPORT int MMGS_loadSol(MMG5_pMesh mesh, MMG5_pSol met, const char* file
 ```
 """
 function MMGS_loadSol(mesh, met, filename)
-    @ccall libmmgs.MMGS_loadSol(mesh::MMG5_pMesh, met::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadSol(mesh::MMG5_pMesh, met::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -8971,7 +8971,7 @@ LIBMMGS_EXPORT int MMGS_loadAllSols(MMG5_pMesh mesh, MMG5_pSol *sol, const char*
 ```
 """
 function MMGS_loadAllSols(mesh, sol, filename)
-    @ccall libmmgs.MMGS_loadAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_loadAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -8992,7 +8992,7 @@ LIBMMGS_EXPORT int MMGS_saveSol(MMG5_pMesh mesh, MMG5_pSol met, const char *file
 ```
 """
 function MMGS_saveSol(mesh, met, filename)
-    @ccall libmmgs.MMGS_saveSol(mesh::MMG5_pMesh, met::MMG5_pSol, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveSol(mesh::MMG5_pMesh, met::MMG5_pSol, filename::Cstring)::Cint
 end
 
 """
@@ -9013,7 +9013,7 @@ LIBMMGS_EXPORT int MMGS_saveAllSols(MMG5_pMesh mesh, MMG5_pSol *sol, const char 
 ```
 """
 function MMGS_saveAllSols(mesh, sol, filename)
-    @ccall libmmgs.MMGS_saveAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
+    @ccall libmmg.MMGS_saveAllSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol}, filename::Cstring)::Cint
 end
 
 """
@@ -9033,7 +9033,7 @@ LIBMMGS_EXPORT int MMGS_Free_allSols(MMG5_pMesh mesh,MMG5_pSol *sol);
 ```
 """
 function MMGS_Free_allSols(mesh, sol)
-    @ccall libmmgs.MMGS_Free_allSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol})::Cint
+    @ccall libmmg.MMGS_Free_allSols(mesh::MMG5_pMesh, sol::Ptr{MMG5_pSol})::Cint
 end
 
 """
@@ -9056,7 +9056,7 @@ LIBMMGS_EXPORT int MMGS_mmgslib(MMG5_pMesh mesh, MMG5_pSol met);
 """
 function MMGS_mmgslib(mesh, met)
     preserve_signal_handlers() do
-        @ccall libmmgs.MMGS_mmgslib(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
+        @ccall libmmg.MMGS_mmgslib(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
     end
 end
 
@@ -9081,7 +9081,7 @@ LIBMMGS_EXPORT int MMGS_mmgsls(MMG5_pMesh mesh, MMG5_pSol sol,MMG5_pSol met);
 """
 function MMGS_mmgsls(mesh, sol, met)
     preserve_signal_handlers() do
-        @ccall libmmgs.MMGS_mmgsls(mesh::MMG5_pMesh, sol::MMG5_pSol, met::MMG5_pSol)::Cint
+        @ccall libmmg.MMGS_mmgsls(mesh::MMG5_pMesh, sol::MMG5_pSol, met::MMG5_pSol)::Cint
     end
 end
 
@@ -9102,7 +9102,7 @@ LIBMMGS_EXPORT void MMGS_setfunc(MMG5_pMesh mesh,MMG5_pSol met);
 ```
 """
 function MMGS_setfunc(mesh, met)
-    @ccall libmmgs.MMGS_setfunc(mesh::MMG5_pMesh, met::MMG5_pSol)::Cvoid
+    @ccall libmmg.MMGS_setfunc(mesh::MMG5_pMesh, met::MMG5_pSol)::Cvoid
 end
 
 """
@@ -9128,7 +9128,7 @@ LIBMMGS_EXPORT int MMGS_Get_numberOfNonBdyEdges(MMG5_pMesh mesh, MMG5_int* nb_ed
 ```
 """
 function MMGS_Get_numberOfNonBdyEdges(mesh, nb_edges)
-    @ccall libmmgs.MMGS_Get_numberOfNonBdyEdges(mesh::MMG5_pMesh, nb_edges::Ptr{Int32})::Cint
+    @ccall libmmg.MMGS_Get_numberOfNonBdyEdges(mesh::MMG5_pMesh, nb_edges::Ptr{Int32})::Cint
 end
 
 """
@@ -9153,7 +9153,7 @@ LIBMMGS_EXPORT int MMGS_Get_nonBdyEdge(MMG5_pMesh mesh, MMG5_int* e0, MMG5_int* 
 ```
 """
 function MMGS_Get_nonBdyEdge(mesh, e0, e1, ref, idx)
-    @ccall libmmgs.MMGS_Get_nonBdyEdge(mesh::MMG5_pMesh, e0::Ptr{Int32}, e1::Ptr{Int32}, ref::Ptr{Int32}, idx::Int32)::Cint
+    @ccall libmmg.MMGS_Get_nonBdyEdge(mesh::MMG5_pMesh, e0::Ptr{Int32}, e1::Ptr{Int32}, ref::Ptr{Int32}, idx::Int32)::Cint
 end
 
 """
@@ -9175,7 +9175,7 @@ LIBMMGS_EXPORT int MMGS_Set_constantSize(MMG5_pMesh mesh,MMG5_pSol met);
 ```
 """
 function MMGS_Set_constantSize(mesh, met)
-    @ccall libmmgs.MMGS_Set_constantSize(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
+    @ccall libmmg.MMGS_Set_constantSize(mesh::MMG5_pMesh, met::MMG5_pSol)::Cint
 end
 
 """
@@ -9192,7 +9192,7 @@ LIBMMGS_EXPORT int MMGS_usage(char *prog);
 ```
 """
 function MMGS_usage(prog)
-    @ccall libmmgs.MMGS_usage(prog::Cstring)::Cint
+    @ccall libmmg.MMGS_usage(prog::Cstring)::Cint
 end
 
 """
@@ -9216,7 +9216,7 @@ LIBMMGS_EXPORT int MMGS_parsar(int argc,char *argv[],MMG5_pMesh mesh,MMG5_pSol m
 ```
 """
 function MMGS_parsar(argc, argv, mesh, met, sol)
-    @ccall libmmgs.MMGS_parsar(argc::Cint, argv::Ptr{Cstring}, mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol)::Cint
+    @ccall libmmg.MMGS_parsar(argc::Cint, argv::Ptr{Cstring}, mesh::MMG5_pMesh, met::MMG5_pSol, sol::MMG5_pSol)::Cint
 end
 
 """
@@ -9235,7 +9235,7 @@ LIBMMGS_EXPORT int MMGS_defaultValues(MMG5_pMesh mesh);
 ```
 """
 function MMGS_defaultValues(mesh)
-    @ccall libmmgs.MMGS_defaultValues(mesh::MMG5_pMesh)::Cint
+    @ccall libmmg.MMGS_defaultValues(mesh::MMG5_pMesh)::Cint
 end
 
 """
@@ -9255,7 +9255,7 @@ LIBMMGS_EXPORT int MMGS_stockOptions(MMG5_pMesh mesh, MMG5_Info *info);
 ```
 """
 function MMGS_stockOptions(mesh, info)
-    @ccall libmmgs.MMGS_stockOptions(mesh::MMG5_pMesh, info::Ptr{MMG5_Info})::Cint
+    @ccall libmmg.MMGS_stockOptions(mesh::MMG5_pMesh, info::Ptr{MMG5_Info})::Cint
 end
 
 """
@@ -9273,7 +9273,7 @@ LIBMMGS_EXPORT void MMGS_destockOptions(MMG5_pMesh mesh, MMG5_Info *info);
 ```
 """
 function MMGS_destockOptions(mesh, info)
-    @ccall libmmgs.MMGS_destockOptions(mesh::MMG5_pMesh, info::Ptr{MMG5_Info})::Cvoid
+    @ccall libmmg.MMGS_destockOptions(mesh::MMG5_pMesh, info::Ptr{MMG5_Info})::Cvoid
 end
 
 """
@@ -9308,7 +9308,7 @@ LIBMMGS_EXPORT int MMGS_Get_adjaTri(MMG5_pMesh mesh, MMG5_int kel, MMG5_int list
 ```
 """
 function MMGS_Get_adjaTri(mesh, kel, listri)
-    @ccall libmmgs.MMGS_Get_adjaTri(mesh::MMG5_pMesh, kel::Int32, listri::Ptr{Int32})::Cint
+    @ccall libmmg.MMGS_Get_adjaTri(mesh::MMG5_pMesh, kel::Int32, listri::Ptr{Int32})::Cint
 end
 
 """
@@ -9332,7 +9332,7 @@ LIBMMGS_EXPORT int MMGS_Get_adjaVerticesFast(MMG5_pMesh mesh, MMG5_int ip,MMG5_i
 ```
 """
 function MMGS_Get_adjaVerticesFast(mesh, ip, start, lispoi)
-    @ccall libmmgs.MMGS_Get_adjaVerticesFast(mesh::MMG5_pMesh, ip::Int32, start::Int32, lispoi::Ptr{Int32})::Cint
+    @ccall libmmg.MMGS_Get_adjaVerticesFast(mesh::MMG5_pMesh, ip::Int32, start::Int32, lispoi::Ptr{Int32})::Cint
 end
 
 """
@@ -9361,7 +9361,7 @@ LIBMMGS_EXPORT int MMGS_Compute_eigenv(double m[6],double lambda[3],double vp[3]
 ```
 """
 function MMGS_Compute_eigenv(m, lambda, vp)
-    @ccall libmmgs.MMGS_Compute_eigenv(m::Ptr{Cdouble}, lambda::Ptr{Cdouble}, vp::Ptr{NTuple{3, Cdouble}})::Cint
+    @ccall libmmg.MMGS_Compute_eigenv(m::Ptr{Cdouble}, lambda::Ptr{Cdouble}, vp::Ptr{NTuple{3, Cdouble}})::Cint
 end
 
 """
@@ -9379,7 +9379,7 @@ LIBMMGS_EXPORT void MMGS_Free_solutions(MMG5_pMesh mesh,MMG5_pSol sol);
 ```
 """
 function MMGS_Free_solutions(mesh, sol)
-    @ccall libmmgs.MMGS_Free_solutions(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
+    @ccall libmmg.MMGS_Free_solutions(mesh::MMG5_pMesh, sol::MMG5_pSol)::Cvoid
 end
 
 """
@@ -9398,7 +9398,7 @@ LIBMMGS_EXPORT int MMGS_Clean_isoSurf(MMG5_pMesh mesh);
 ```
 """
 function MMGS_Clean_isoSurf(mesh)
-    @ccall libmmgs.MMGS_Clean_isoSurf(mesh::MMG5_pMesh)::Cint
+    @ccall libmmg.MMGS_Clean_isoSurf(mesh::MMG5_pMesh)::Cint
 end
 
 """
@@ -9412,7 +9412,7 @@ LIBMMGS_EXPORT void MMGS_Set_commonFunc(void);
 ```
 """
 function MMGS_Set_commonFunc()
-    @ccall libmmgs.MMGS_Set_commonFunc()::Cvoid
+    @ccall libmmg.MMGS_Set_commonFunc()::Cvoid
 end
 
 const MMG_GIT_BRANCH = "HEAD"

@@ -17,7 +17,8 @@ const HEADERS = [joinpath(INCLUDE_DIR, "mmg", lib, "lib$(lib).h") for lib in ("m
 
 # Functions that install signal handlers with `signal()`, which break Julia (see
 # `src/LibMMG/signals.jl`). This is the list of the exported functions that call
-# `signal@plt` in MMG 5.8, found with
+# `signal@plt` in MMG 5.8 (unpatched: the builds of `deps/build_mmg.jl` have
+# none, and the wrapper is then a harmless save and restore), found with
 #   objdump -d libmmg*.so | awk '/^[0-9a-f]+ <.*>:$/ {fn=$2} /call.*<signal@plt>/ {print fn}' | sort -u
 # Check it again after bumping MMG_jll.
 const SIGNAL_INSTALLING_FUNCTIONS = Set([

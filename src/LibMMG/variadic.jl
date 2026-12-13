@@ -14,13 +14,13 @@ _variadic_ctype(::Type{<:Base.RefValue{T}}) where T = Ptr{T}
 _variadic_ctype(::Type{Ptr{T}}) where T = Ptr{T}
 _variadic_ctype(::Type{T}) where T = error("Unsupported variadic argument of type $T for an MMG function")
 
-@generated function _ccall_variadic(::Val{lib}, ::Val{fname}, starter::Integer, args...) where {lib,fname}
+@generated function _ccall_variadic(::Val{fname}, starter::Integer, args...) where fname
   typed_args = [:(args[$i]::$(_variadic_ctype(args[i]))) for i in eachindex(args)]
-  call = Expr(:call, Expr(:., lib, QuoteNode(fname)), Expr(:parameters, typed_args...), :(starter::Cint))
+  call = Expr(:call, Expr(:., :libmmg, QuoteNode(fname)), Expr(:parameters, typed_args...), :(starter::Cint))
   Expr(:macrocall, Symbol("@ccall"), LineNumberNode(@__LINE__, @__FILE__), Expr(:(::), call, :Cint))
 end
 
-for (prefix, lib) in ((:MMG2D, :libmmg2d), (:MMG3D, :libmmg3d), (:MMGS, :libmmgs))
+for prefix in (:MMG2D, :MMG3D, :MMGS)
   for name in (:Init_mesh, :Free_all, :Free_structures, :Free_names)
     fname = Symbol(prefix, :_, name)
     doc = """
@@ -33,7 +33,7 @@ for (prefix, lib) in ((:MMG2D, :libmmg2d), (:MMG3D, :libmmg3d), (:MMGS, :libmmgs
     @eval begin
       export $fname
       @doc $doc
-      $fname(starter::Integer, args...) = _ccall_variadic(Val($(QuoteNode(lib))), Val($(QuoteNode(fname))), starter, args...)
+      $fname(starter::Integer, args...) = _ccall_variadic(Val($(QuoteNode(fname))), starter, args...)
     end
   end
 end

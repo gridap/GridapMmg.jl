@@ -1,0 +1,174 @@
+Do not install signal handlers in the library functions (only the executables keep theirs): they replace the host application's handlers and reset them to SIG_DFL on return. Upstream: (LINK)
+
+--- a/src/common/mmgcommon_private.h
++++ b/src/common/mmgcommon_private.h
+@@ -188,17 +188,10 @@
+ #define MMG5_SW 4
+ #define MMG5_SD 8
+ 
+-/** Reset the customized signals and set the internal counters of points, edges,
+- * tria and tetra to the suitable value (needed by users to recover their mesh
+- * using the API) */
++/** Set the internal counters of points, edges, tria and tetra to the suitable
++ * value (needed by users to recover their mesh using the API) */
+ #define _LIBMMG5_RETURN(mesh,sol,met,val)do      \
+   {                                              \
+-    signal(SIGABRT,SIG_DFL);                     \
+-    signal(SIGFPE,SIG_DFL);                      \
+-    signal(SIGILL,SIG_DFL);                      \
+-    signal(SIGSEGV,SIG_DFL);                     \
+-    signal(SIGTERM,SIG_DFL);                     \
+-    signal(SIGINT,SIG_DFL);                      \
+     mesh->npi = mesh->np;                        \
+     mesh->nti = mesh->nt;                        \
+     mesh->nai = mesh->na;                        \
+--- a/src/mmg2d/libmmg2d.c
++++ b/src/mmg2d/libmmg2d.c
+@@ -75,14 +75,6 @@
+   /*uncomment to callback*/
+   //MMG2D_callbackinsert = titi;
+ 
+-  /* interrupts */
+-  signal(SIGABRT,MMG2D_excfun);
+-  signal(SIGFPE,MMG2D_excfun);
+-  signal(SIGILL,MMG2D_excfun);
+-  signal(SIGSEGV,MMG2D_excfun);
+-  signal(SIGTERM,MMG2D_excfun);
+-  signal(SIGINT,MMG2D_excfun);
+-
+   tminit(ctim,TIMEMAX);
+   chrono(ON,&(ctim[0]));
+ 
+@@ -316,14 +308,6 @@
+   /*uncomment for callback*/
+   //MMG2D_callbackinsert = titi;
+ 
+-  /* interrupts */
+-  signal(SIGABRT,MMG2D_excfun);
+-  signal(SIGFPE,MMG2D_excfun);
+-  signal(SIGILL,MMG2D_excfun);
+-  signal(SIGSEGV,MMG2D_excfun);
+-  signal(SIGTERM,MMG2D_excfun);
+-  signal(SIGINT,MMG2D_excfun);
+-
+   tminit(ctim,TIMEMAX);
+   chrono(ON,&(ctim[0]));
+ 
+@@ -551,14 +535,6 @@
+   /*uncomment for callback*/
+   //MMG2D_callbackinsert = titi;
+ 
+-  /* interrupts */
+-  signal(SIGABRT,MMG2D_excfun);
+-  signal(SIGFPE,MMG2D_excfun);
+-  signal(SIGILL,MMG2D_excfun);
+-  signal(SIGSEGV,MMG2D_excfun);
+-  signal(SIGTERM,MMG2D_excfun);
+-  signal(SIGINT,MMG2D_excfun);
+-
+   tminit(ctim,TIMEMAX);
+   chrono(ON,&(ctim[0]));
+ 
+@@ -834,14 +810,6 @@
+   /*uncomment for callback*/
+   //MMG2D_callbackinsert = titi;
+ 
+-  /* interrupts */
+-  signal(SIGABRT,MMG2D_excfun);
+-  signal(SIGFPE,MMG2D_excfun);
+-  signal(SIGILL,MMG2D_excfun);
+-  signal(SIGSEGV,MMG2D_excfun);
+-  signal(SIGTERM,MMG2D_excfun);
+-  signal(SIGINT,MMG2D_excfun);
+-
+   tminit(ctim,TIMEMAX);
+   chrono(ON,&(ctim[0]));
+ 
+--- a/src/mmg3d/libmmg3d.c
++++ b/src/mmg3d/libmmg3d.c
+@@ -994,13 +994,6 @@
+    * run */
+   MMG3D_Free_topoTables(mesh);
+ 
+-  signal(SIGABRT,MMG5_excfun);
+-  signal(SIGFPE,MMG5_excfun);
+-  signal(SIGILL,MMG5_excfun);
+-  signal(SIGSEGV,MMG5_excfun);
+-  signal(SIGTERM,MMG5_excfun);
+-  signal(SIGINT,MMG5_excfun);
+-
+   tminit(ctim,TIMEMAX);
+   chrono(ON,&(ctim[0]));
+ 
+@@ -1218,13 +1211,6 @@
+ 
+   MMG3D_Set_commonFunc();
+ 
+-  signal(SIGABRT,MMG5_excfun);
+-  signal(SIGFPE,MMG5_excfun);
+-  signal(SIGILL,MMG5_excfun);
+-  signal(SIGSEGV,MMG5_excfun);
+-  signal(SIGTERM,MMG5_excfun);
+-  signal(SIGINT,MMG5_excfun);
+-
+   tminit(ctim,TIMEMAX);
+   chrono(ON,&(ctim[0]));
+ 
+@@ -1489,13 +1475,6 @@
+ 
+   MMG3D_Set_commonFunc();
+ 
+-  signal(SIGABRT,MMG5_excfun);
+-  signal(SIGFPE,MMG5_excfun);
+-  signal(SIGILL,MMG5_excfun);
+-  signal(SIGSEGV,MMG5_excfun);
+-  signal(SIGTERM,MMG5_excfun);
+-  signal(SIGINT,MMG5_excfun);
+-
+   tminit(ctim,TIMEMAX);
+   chrono(ON,&(ctim[0]));
+ 
+--- a/src/mmg3d/libmmg3d_tools.c
++++ b/src/mmg3d/libmmg3d_tools.c
+@@ -1206,13 +1206,6 @@
+    * run */
+   MMG3D_Free_topoTables(mesh);
+ 
+-  signal(SIGABRT,MMG5_excfun);
+-  signal(SIGFPE,MMG5_excfun);
+-  signal(SIGILL,MMG5_excfun);
+-  signal(SIGSEGV,MMG5_excfun);
+-  signal(SIGTERM,MMG5_excfun);
+-  signal(SIGINT,MMG5_excfun);
+-
+   tminit(ctim,TIMEMAX);
+   chrono(ON,&(ctim[0]));
+ 
+--- a/src/mmgs/libmmgs.c
++++ b/src/mmgs/libmmgs.c
+@@ -332,12 +332,6 @@
+   MMGS_Free_topoTables(mesh);
+ 
+   /* trap exceptions */
+-  signal(SIGABRT,MMG5_excfun);
+-  signal(SIGFPE,MMG5_excfun);
+-  signal(SIGILL,MMG5_excfun);
+-  signal(SIGSEGV,MMG5_excfun);
+-  signal(SIGTERM,MMG5_excfun);
+-  signal(SIGINT,MMG5_excfun);
+ 
+   tminit(ctim,TIMEMAX);
+   chrono(ON,&(ctim[0]));
+@@ -563,12 +557,6 @@
+   MMGS_Free_topoTables(mesh);
+ 
+   /* trap exceptions */
+-  signal(SIGABRT,MMG5_excfun);
+-  signal(SIGFPE,MMG5_excfun);
+-  signal(SIGILL,MMG5_excfun);
+-  signal(SIGSEGV,MMG5_excfun);
+-  signal(SIGTERM,MMG5_excfun);
+-  signal(SIGINT,MMG5_excfun);
+ 
+   tminit(ctim,TIMEMAX);
+   chrono(ON,&(ctim[0]));

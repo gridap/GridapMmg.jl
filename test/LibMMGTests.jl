@@ -43,6 +43,11 @@ end
 @test LibMMG.parameter(MMG2D(), :hmax) == (:d, MMG2D_DPARAM_hmax)
 @test LibMMG.parameter(MMG3D(), :verbose) == (:i, MMG3D_IPARAM_verbose)
 @test LibMMG.parameter(MMGS(), :not_a_parameter) === nothing
+# `xreg` is both an integer switch and a real coefficient: the value decides
+@test LibMMG.parameter(MMG2D(), :xreg, 1) == (:i, MMG2D_IPARAM_xreg)
+@test LibMMG.parameter(MMG2D(), :xreg, 0.4) == (:d, MMG2D_DPARAM_xreg)
+@test LibMMG.parameter(MMG3D(), :verbose, 1.0) == (:i, MMG3D_IPARAM_verbose)
+@test count(==(:xreg), LibMMG.parameter_names(MMG3D())) == 1
 @test :hausd in LibMMG.parameter_names(MMGS())
 @test !(:opnbdy in LibMMG.parameter_names(MMGS()))
 

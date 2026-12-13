@@ -63,6 +63,8 @@ set_levelset!(m, h .- 0.15)
 # Parameters
 @test_throws ErrorException set_parameters!(m; not_a_parameter=1)
 set_parameters!(m; hmax=0.05, hausd=0.01, angle=true, verbose=nothing)
+set_parameters!(m; xreg=true)
+set_parameters!(m; xreg=0.4)
 set_metric!(m, fill(0.05, num_vertices(data)))
 @test mmglib!(m) == GridapMmg.LibMMG.MMG5_SUCCESS
 @test num_faces(MeshData(m), 2) > 500
