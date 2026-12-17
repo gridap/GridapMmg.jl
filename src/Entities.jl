@@ -75,7 +75,7 @@ function add_entity!(ents::Entities, d::Integer, tags::AbstractString...)
     if isnothing(tag)
       push!(ents.tag_to_name, name)
       push!(ents.tag_to_entities, Int32[e])
-    else
+    elseif !(e in ents.tag_to_entities[tag])
       push!(ents.tag_to_entities[tag], e)
     end
   end
@@ -314,4 +314,49 @@ function _propagate_entities!(d_to_dface_to_entity, topo::GridTopology, ents::En
     end
   end
   return d_to_dface_to_entity
+end
+
+"""
+    delete_label(labels::FaceLabeling, tags) -> FaceLabeling
+
+Return a new `FaceLabeling` with the given `tags` removed.
+
+Entities that were associated only with the removed tag(s) (and are not
+referenced by any remaining tag) are unset (`UNSET`) in `d_to_dface_to_entity`.
+Entities shared with remaining tags are kept, and existing entity IDs of
+remaining entities are preserved.
+"""
+function delete_label(labels::FaceLabeling, tags)
+  _tags = _prepare_tags(labels, tags)
+  tags_to_remove = Set{Int}(_tags)
+
+  entities_in_removed = Set{Int32}()
+  for tag in tags_to_remove
+    for entity in labels.tag_to_entities[tag]
+      push!(entities_in_removed, entity)
+    end
+  end
+
+  tag_to_entities = Vector{Int32}[]
+  tag_to_name = String[]
+  entities_in_remaining = Set{Int32}()
+  for (tag, name) in enumerate(labels.tag_to_name)
+    if !(tag in tags_to_remove)
+      entities = copy(labels.tag_to_entities[tag])
+      push!(tag_to_entities, entities)
+      push!(tag_to_name, name)
+      for entity in entities
+        push!(entities_in_remaining, entity)
+      end
+    end
+  end
+
+  entities_to_remove = setdiff!(entities_in_removed, entities_in_remaining)
+
+  d_to_dface_to_entity = Vector{Int32}[
+    Int32[e in entities_to_remove ? Int32(UNSET) : e for e in dface_to_entity]
+    for dface_to_entity in labels.d_to_dface_to_entity
+  ]
+
+  FaceLabeling(d_to_dface_to_entity, tag_to_entities, tag_to_name)
 end

@@ -27,6 +27,7 @@ using Gridap.ReferenceFEs: TRI, TET, LagrangianRefFE
 using Gridap.Geometry: GridTopology, FaceLabeling, UnstructuredGrid, UnstructuredGridTopology
 using Gridap.Geometry: UnstructuredDiscreteModel, Oriented, NonOriented
 using Gridap.Geometry: get_grid_topology, get_face_labeling, get_faces, get_face_entity, get_cell_type
+using Gridap.Geometry: get_tag_entities, _prepare_tags
 using Gridap.Geometry: get_vertex_coordinates, get_cell_node_ids
 using Gridap.Geometry: find_cell_to_faces, expand_cell_data, get_polytopes
 using Gridap.CellData: CellField, CellPoint, ReferenceDomain
@@ -41,7 +42,7 @@ using .LibMMG: MMG5_SUCCESS, MMG5_LOWFAILURE, MMG5_Vertex, MMG5_Scalar, MMG5_Ten
 using .LibMMG: Init_mesh, Free_all, Set_vertices, Set_corner, Set_edges, Set_triangles, Set_tetrahedra
 using .LibMMG: Get_vertices, Get_edges, Get_triangles, Get_tetrahedra, Set_iparameter, Set_dparameter
 using .LibMMG: Set_solSize, Get_solSize, Set_scalarSols, Get_scalarSols, Set_tensorSols, Get_tensorSols
-using .LibMMG: Set_multiMat, Set_requiredEdge, loadMesh, saveMesh, loadSol, saveSol
+using .LibMMG: Set_multiMat, Set_requiredEdge, Set_ridge, loadMesh, saveMesh, loadSol, saveSol
 using .LibMMG: MMG2D_Set_meshSize, MMG3D_Set_meshSize, MMGS_Set_meshSize, MMGS_Set_edge
 using .LibMMG: MMG2D_Get_meshSize, MMG3D_Get_meshSize, MMGS_Get_meshSize
 using .LibMMG: MMG2D_mmg2dlib, MMG3D_mmg3dlib, MMGS_mmgslib, MMG2D_mmg2dls, MMG3D_mmg3dls, MMGS_mmgsls

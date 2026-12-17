@@ -12,9 +12,12 @@ Pass the same `ents` to convert the result back, as it holds the junctions
 created here.
 High-order geometry is dropped: only the vertices are kept.
 """
-function MeshData(model::DiscreteModel{Dc,Dp}, ents::Entities=Entities(get_face_labeling(model))) where {Dc,Dp}
+function MeshData(
+  model::DiscreteModel{Dc,Dp},
+  ents::Entities=Entities(get_face_labeling(model)),
+  labels::FaceLabeling=get_face_labeling(model)
+) where {Dc,Dp}
   topo = get_grid_topology(model)
-  labels = get_face_labeling(model)
   _check_simplicial(topo)
 
   refs = mmg_references(topo, labels, ents)

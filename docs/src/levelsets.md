@@ -34,6 +34,15 @@ The tags of the original model are kept, and contain both sides: here,
   a `CellField` (e.g. an FE function from a level-set method) or vertex values.
 - `isovalue` (default `0`): the level to discretize.
 - `inside`, `outside`, `interface`: names of the new tags.
+- `adapt` (default `false`): when `true`, reset any existing `inside`, `outside`
+  and `interface` entities on `model` before discretizing `φ`, so repeated calls
+  adapt the mesh to an evolving level-set function while keeping all other
+  boundary tags, internal interfaces and background materials. By default,
+  `adapt = true` also disables sharp angle detection (`angle = 0`, equivalent to
+  `-nr`) and enables small disconnected component removal (`rmc = 0.0`, MMG's
+  default `1e-5` threshold, equivalent to `-rmc`); both can be overridden via
+  keyword arguments. When `adapt = false`, existing entities are kept and each
+  cell entity is split again.
 - `metric`: target size, as in [`remesh`](@ref).
 - MMG parameters, e.g. `hmin`, `hmax`, `hausd`, `hgrad`, or `rmc` to remove
   small components (parasitic bubbles) of relative volume below `rmc`.
