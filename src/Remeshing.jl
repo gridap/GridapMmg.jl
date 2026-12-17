@@ -92,7 +92,7 @@ end
 # When sharp angle detection is off (`angle=0`), MMG3D does not detect ridges
 # automatically, so existing 1D geometric edges (non-junctions) must be marked
 # as ridges explicitly to keep flat boundary faces from bulging.
-_mark_ridges!(::MmgMesh, _, _; kwargs...) = nothing
+_mark_ridges!(::MmgMesh, ::MeshData, ::Entities; kwargs...) = nothing
 function _mark_ridges!(m::MmgMesh{MMG3D}, data::MeshData, ents::Entities; kwargs...)
   angle = get(kwargs, :angle, nothing)
   (!isnothing(angle) && iszero(angle)) || return nothing
